@@ -1,0 +1,109 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 已选择的方案信息 -->
+  <view class="template-header" wx:if="{{ templateInfo && !loading }}">
+    <view class="template-icon" style="background: {{ templateInfo.color }};">
+      <van-icon name="{{ templateInfo.icon }}" size="40rpx" color="#fff" />
+    </view>
+    <view class="template-info">
+      <text class="template-name">{{ templateInfo.templateName }}</text>
+      <text class="template-price">{{ templateInfo.priceText }}</text>
+    </view>
+  </view>
+
+  <!-- 选择儿童 -->
+  <view class="child-selector" wx:if="{{ !selectedChild && !loading }}">
+    <view class="section-title">请选择儿童</view>
+    <view class="child-list" wx:if="{{ children.length > 0 }}">
+      <view class="child-card" wx:for="{{ children }}" wx:key="id" bindtap="selectChild" data-child="{{ item }}">
+        <view class="child-avatar">
+          <van-icon name="{{ item.gender === 1 ? 'user-o' : 'friends-o' }}" size="50rpx" color="#1989fa" />
+        </view>
+        <view class="child-info">
+          <text class="child-name">{{ item.childName }}</text>
+          <text class="child-age">{{ item.ageText }}</text>
+        </view>
+        <van-icon name="arrow" color="#999" />
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      <van-empty description="暂无儿童档案">
+        <van-button round type="primary" size="small" bindtap="goAddChild">添加儿童</van-button>
+      </van-empty>
+    </view>
+  </view>
+
+  <!-- 已选择儿童，显示方案确认 -->
+  <view class="plan-content" wx:if="{{ selectedChild && !loading }}">
+    <!-- 已选儿童信息 -->
+    <view class="child-header" bindtap="changeChild">
+      <view class="child-avatar">
+        <van-icon name="{{ selectedChild.gender === 1 ? 'user-o' : 'friends-o' }}" size="50rpx" color="#1989fa" />
+      </view>
+      <view class="child-info">
+        <text class="child-name">{{ selectedChild.childName }}</text>
+        <text class="child-age">{{ selectedChild.ageText }}</text>
+      </view>
+      <text class="change-text">切换</text>
+    </view>
+
+    <!-- 方案详情 -->
+    <view class="plan-detail" wx:if="{{ templateInfo }}">
+      <view class="section-title">方案内容</view>
+      <view class="detail-card">
+        <view class="detail-row">
+          <text class="label">目标人群</text>
+          <text class="value">{{ templateInfo.targetAudience }}</text>
+        </view>
+        <view class="detail-row">
+          <text class="label">总针次</text>
+          <text class="value">{{ templateInfo.shotsText }}</text>
+        </view>
+        <view class="detail-row">
+          <text class="label">参考费用</text>
+          <text class="value highlight">{{ templateInfo.priceText }}</text>
+        </view>
+      </view>
+
+      <!-- 疫苗策略列表 -->
+      <view class="section-title" wx:if="{{ templateInfo.items && templateInfo.items.length > 0 }}">接种策略</view>
+      <view class="strategy-list" wx:if="{{ templateInfo.items && templateInfo.items.length > 0 }}">
+        <view class="strategy-item" wx:for="{{ templateInfo.items }}" wx:key="id">
+          <view class="strategy-header">
+            <text class="category">{{ item.category }}</text>
+            <van-tag type="{{ item.isRequired ? 'primary' : 'default' }}" size="medium">
+              {{ item.isRequired ? '必需' : '可选' }}
+            </van-tag>
+          </view>
+          <text class="strategy-text">{{ item.strategy }}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示 -->
+    <view class="tip-card">
+      <van-icon name="info-o" size="32rpx" color="#ff976a" />
+      <text class="tip-text">选择此方案后，将根据方案内容为该儿童生成个性化的接种计划。本平台仅提供信息管理和预约服务，疫苗接种费用请到门诊现场支付。</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{ selectedChild && templateInfo }}">
+    <view class="total-price">
+      <text class="label">参考费用：</text>
+      <text class="price">{{ templateInfo.priceText }}</text>
+    </view>
+    <van-button
+      type="primary"
+      round
+      loading="{{ submitting }}"
+      bind:click="handlePurchase"
+    >
+      确认选择此方案
+    </van-button>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "编辑个人信息",
+  "usingComponents": {
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

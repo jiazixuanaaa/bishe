@@ -1,0 +1,112 @@
+<view class="container">
+  <view class="form">
+    <van-cell-group>
+      <van-field
+        value="{{ form.childName }}"
+        label="儿童姓名"
+        placeholder="请输入儿童姓名"
+        required
+        bind:change="onFieldChange"
+        data-field="childName"
+      />
+
+      <van-field
+        value="{{ form.idCard }}"
+        label="身份证号"
+        placeholder="请输入身份证号"
+        maxlength="18"
+        required
+        bind:change="onFieldChange"
+        data-field="idCard"
+      />
+
+      <van-field
+        value="{{ genderText }}"
+        label="性别"
+        placeholder="请选择性别"
+        required
+        readonly
+        is-link
+        bind:tap="showGenderPicker"
+      />
+
+      <van-field
+        value="{{ form.birthDate }}"
+        label="出生日期"
+        placeholder="请选择出生日期"
+        required
+        readonly
+        is-link
+        bind:tap="showDatePicker"
+      />
+
+      <!-- <van-field
+        value="{{ form.birthPlace }}"
+        label="出生地"
+        placeholder="请输入出生地"
+        bind:change="onFieldChange"
+        data-field="birthPlace"
+      /> -->
+
+      <van-field
+        value="{{ form.currentAddress }}"
+        label="现住址"
+        placeholder="请输入现住址"
+        bind:change="onFieldChange"
+        data-field="currentAddress"
+      />
+
+      <van-field
+        value="{{ form.contactPhone }}"
+        label="联系电话"
+        placeholder="请输入联系电话"
+        type="number"
+        maxlength="11"
+        bind:change="onFieldChange"
+        data-field="contactPhone"
+      />
+
+      <van-field
+        value="{{ form.remark }}"
+        label="备注"
+        type="textarea"
+        placeholder="请输入备注信息"
+        autosize
+        bind:change="onFieldChange"
+        data-field="remark"
+      />
+    </van-cell-group>
+
+    <view class="btn-group">
+      <van-button type="primary" round block bind:tap="handleSubmit" loading="{{ loading }}">
+        {{ isEdit ? '保存' : '添加' }}
+      </van-button>
+    </view>
+  </view>
+
+  <!-- 性别选择器 -->
+  <van-popup show="{{ showGender }}" position="bottom" bind:close="closeGenderPicker">
+    <van-picker
+      show-toolbar
+      title="选择性别"
+      columns="{{ genderColumns }}"
+      bind:confirm="onGenderConfirm"
+      bind:cancel="closeGenderPicker"
+    />
+  </van-popup>
+
+  <!-- 日期选择器 -->
+  <van-popup show="{{ showDate }}" position="bottom" bind:close="closeDatePicker">
+    <van-datetime-picker
+      type="date"
+      title="选择出生日期"
+      value="{{ currentDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      bind:confirm="onDateConfirm"
+      bind:cancel="closeDatePicker"
+    />
+  </van-popup>
+
+  <van-toast id="van-toast" />
+</view>

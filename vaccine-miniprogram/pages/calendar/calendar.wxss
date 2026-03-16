@@ -1,0 +1,74 @@
+.container { min-height: 100vh; background: #f0f2f8; padding-bottom: 40rpx; }
+
+/* 顶部儿童栏 */
+.header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 24rpx 30rpx; }
+.child-bar { display: flex; align-items: center; gap: 12rpx; }
+.child-name { font-size: 32rpx; font-weight: bold; color: #fff; flex: 1; margin-left: 8rpx; }
+.switch-btn { display: flex; align-items: center; gap: 4rpx; padding: 8rpx 16rpx; background: rgba(255,255,255,0.25); border-radius: 20rpx; }
+.switch-text { font-size: 24rpx; color: #fff; }
+
+/* 当月统计 */
+.stats-card { display: flex; margin: 20rpx; background: #fff; border-radius: 16rpx; padding: 28rpx 0; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.stats-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8rpx; }
+.stats-num { font-size: 44rpx; font-weight: bold; }
+.stats-label { font-size: 24rpx; color: #999; }
+.stats-divider { width: 1rpx; background: #eee; margin: 8rpx 0; }
+
+/* 日历卡片 */
+.calendar-card { margin: 0 20rpx 20rpx; background: #fff; border-radius: 16rpx; padding: 20rpx 0; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); overflow: hidden; }
+.month-nav { display: flex; align-items: center; justify-content: center; padding: 10rpx 0 20rpx; gap: 40rpx; }
+.nav-arrow { padding: 10rpx 20rpx; }
+.month-title { font-size: 34rpx; font-weight: bold; color: #333; }
+.weekday-row { display: flex; padding: 10rpx 0; border-bottom: 1rpx solid #f0f0f0; }
+.weekday-cell { flex: 1; text-align: center; font-size: 26rpx; color: #999; }
+.calendar-grid { display: flex; flex-wrap: wrap; padding: 0 0 10rpx; }
+.day-cell { width: 14.2857%; display: flex; flex-direction: column; align-items: center; padding: 14rpx 0 8rpx; position: relative; }
+.day-num { font-size: 30rpx; color: #333; width: 52rpx; height: 52rpx; line-height: 52rpx; text-align: center; border-radius: 50%; }
+.other-month .day-num { color: #ccc; }
+.today .day-num { color: #fff; background: #1989fa; }
+.selected { background: #ecf5ff; border-radius: 12rpx; }
+.dot-row { display: flex; gap: 6rpx; margin-top: 4rpx; height: 12rpx; }
+.dot { width: 12rpx; height: 12rpx; border-radius: 50%; }
+.dot-green { background: #07c160; }
+.dot-blue { background: #1989fa; }
+.dot-red { background: #ee0a24; }
+.dot-orange { background: #ff976a; }
+.legend { display: flex; justify-content: center; gap: 30rpx; padding: 16rpx 0 8rpx; }
+.legend-item { display: flex; align-items: center; gap: 8rpx; font-size: 22rpx; color: #666; }
+
+/* 选中日期详情 */
+.detail-panel { margin: 0 20rpx 20rpx; background: #fff; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.detail-title { font-size: 28rpx; font-weight: bold; color: #333; margin-bottom: 16rpx; }
+.detail-item { display: flex; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.detail-item:last-child { border-bottom: none; }
+.detail-dot { width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 16rpx; flex-shrink: 0; }
+.detail-info { flex: 1; }
+.detail-name { font-size: 30rpx; color: #333; display: block; }
+.detail-sub { font-size: 24rpx; color: #999; display: block; margin-top: 4rpx; }
+
+/* 当月事件时间线 */
+.event-panel { margin: 0 20rpx 20rpx; background: #fff; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.event-panel-title { font-size: 30rpx; font-weight: bold; color: #333; margin-bottom: 24rpx; }
+.event-item { display: flex; min-height: 100rpx; }
+.event-date-col { width: 140rpx; flex-shrink: 0; padding-top: 4rpx; }
+.event-day { font-size: 24rpx; color: #999; }
+.event-line-col { width: 40rpx; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.event-dot-big { width: 20rpx; height: 20rpx; border-radius: 50%; flex-shrink: 0; margin-top: 6rpx; }
+.event-line { flex: 1; width: 4rpx; background: #eee; margin: 6rpx 0; }
+.event-content { flex: 1; padding-bottom: 24rpx; }
+.event-name { font-size: 28rpx; color: #333; font-weight: 500; display: block; }
+.event-info { font-size: 24rpx; color: #999; display: block; margin-top: 6rpx; }
+
+/* 进行中的预约 */
+.appt-panel { margin: 0 20rpx 20rpx; background: #fff; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.appt-panel-title { display: flex; align-items: center; gap: 10rpx; font-size: 30rpx; font-weight: bold; color: #333; margin-bottom: 20rpx; }
+.appt-card { display: flex; align-items: center; padding: 20rpx; background: #f8faff; border-radius: 12rpx; margin-bottom: 16rpx; }
+.appt-card:last-child { margin-bottom: 0; }
+.appt-left { margin-right: 20rpx; }
+.appt-icon-wrap { width: 80rpx; height: 80rpx; background: #ecf5ff; border-radius: 16rpx; display: flex; align-items: center; justify-content: center; }
+.appt-info { flex: 1; display: flex; flex-direction: column; gap: 6rpx; }
+.appt-name { font-size: 30rpx; color: #333; font-weight: 500; }
+.appt-sub { font-size: 24rpx; color: #1989fa; }
+.appt-clinic { font-size: 24rpx; color: #999; }
+
+.empty-tip { padding: 100rpx 0; }

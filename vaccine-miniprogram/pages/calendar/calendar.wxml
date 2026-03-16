@@ -1,0 +1,130 @@
+<view class="container">
+  <!-- 顶部：儿童信息 -->
+  <view class="header">
+    <view class="child-bar" wx:if="{{currentChild}}">
+      <van-icon name="friends-o" size="40rpx" color="#1989fa" />
+      <text class="child-name">{{currentChild.childName}}</text>
+      <view class="switch-btn" bindtap="switchChild">
+        <van-icon name="exchange" size="28rpx" color="#1989fa" />
+        <text class="switch-text">切换</text>
+      </view>
+    </view>
+    <view class="child-bar" wx:else>
+      <text class="child-name">暂无儿童档案</text>
+    </view>
+  </view>
+
+  <!-- 当月统计卡片 -->
+  <view class="stats-card" wx:if="{{currentChild}}">
+    <view class="stats-item">
+      <text class="stats-num" style="color:#07c160">{{monthStats.vaccinated}}</text>
+      <text class="stats-label">已接种</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num" style="color:#1989fa">{{monthStats.appointment}}</text>
+      <text class="stats-label">有预约</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num" style="color:#ee0a24">{{monthStats.overdue}}</text>
+      <text class="stats-label">已逾期</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num" style="color:#ff976a">{{monthStats.soon}}</text>
+      <text class="stats-label">即将到期</text>
+    </view>
+  </view>
+
+  <!-- 日历卡片 -->
+  <view class="calendar-card" wx:if="{{currentChild}}">
+    <!-- 月份切换 -->
+    <view class="month-nav">
+      <view class="nav-arrow" bindtap="prevMonth"><van-icon name="arrow-left" size="36rpx" color="#666" /></view>
+      <text class="month-title">{{year}}年{{month}}月</text>
+      <view class="nav-arrow" bindtap="nextMonth"><van-icon name="arrow" size="36rpx" color="#666" /></view>
+    </view>
+
+    <!-- 星期头 -->
+    <view class="weekday-row">
+      <view class="weekday-cell" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 日历网格 -->
+    <view class="calendar-grid">
+      <view class="day-cell {{item.current ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.dateStr === selectedDate ? 'selected' : ''}}"
+        wx:for="{{days}}" wx:key="dateStr"
+        data-datestr="{{item.dateStr}}" bindtap="onDayTap">
+        <text class="day-num">{{item.day}}</text>
+        <view class="dot-row" wx:if="{{item.dots && item.dots.length > 0}}">
+          <view class="dot dot-{{dot}}" wx:for="{{item.dots}}" wx:for-item="dot" wx:key="*this"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图例 -->
+    <view class="legend">
+      <view class="legend-item"><view class="dot dot-green"></view><text>已接种</text></view>
+      <view class="legend-item"><view class="dot dot-blue"></view><text>有预约</text></view>
+      <view class="legend-item"><view class="dot dot-red"></view><text>已逾期</text></view>
+      <view class="legend-item"><view class="dot dot-orange"></view><text>即将到期</text></view>
+    </view>
+  </view>
+
+  <!-- 选中日期详情 -->
+  <view class="detail-panel" wx:if="{{selectedDate && selectedDetails.length > 0}}">
+    <view class="detail-title">{{selectedDate}}</view>
+    <view class="detail-item" wx:for="{{selectedDetails}}" wx:key="index">
+      <view class="detail-dot" style="background:{{item.color}}"></view>
+      <view class="detail-info">
+        <text class="detail-name">{{item.name}}</text>
+        <text class="detail-sub">{{item.info}}</text>
+      </view>
+      <van-tag type="{{item.type === 'vaccinated' ? 'success' : item.type === 'appointment' ? 'primary' : item.type === 'overdue' ? 'danger' : 'warning'}}">{{item.label}}</van-tag>
+    </view>
+  </view>
+
+  <!-- 当月事件列表（未选中日期时显示） -->
+  <view class="event-panel" wx:if="{{!selectedDate && monthEvents.length > 0}}">
+    <view class="event-panel-title">本月接种事件</view>
+    <view class="event-item" wx:for="{{monthEvents}}" wx:key="index">
+      <view class="event-date-col">
+        <text class="event-day">{{item.date}}</text>
+      </view>
+      <view class="event-line-col">
+        <view class="event-dot-big" style="background:{{item.color}}"></view>
+        <view class="event-line" wx:if="{{index < monthEvents.length - 1}}"></view>
+      </view>
+      <view class="event-content">
+        <text class="event-name">{{item.name}}</text>
+        <text class="event-info">{{item.label}} · {{item.info}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部：进行中的预约 -->
+  <view class="appt-panel" wx:if="{{pendingAppointments.length > 0}}">
+    <view class="appt-panel-title">
+      <van-icon name="clock-o" size="32rpx" color="#1989fa" />
+      <text>进行中的预约</text>
+    </view>
+    <view class="appt-card" wx:for="{{pendingAppointments}}" wx:key="id">
+      <view class="appt-left">
+        <view class="appt-icon-wrap">
+          <van-icon name="calendar-o" size="40rpx" color="#1989fa" />
+        </view>
+      </view>
+      <view class="appt-info">
+        <text class="appt-name">{{item.vaccineName}}</text>
+        <text class="appt-sub">{{item.appointmentDate}} {{item.timeSlot}}</text>
+        <text class="appt-clinic">{{item.clinicName}}</text>
+      </view>
+      <van-button size="small" plain type="danger" data-id="{{item.id}}" bindtap="handleCancelAppointment">取消</van-button>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{!currentChild}}">
+    <van-empty description="请先添加儿童档案" />
+  </view>
+</view>

@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 当前儿童卡片 -->
+  <view class="child-card" wx:if="{{ currentChild }}">
+    <view class="child-info">
+      <view class="child-avatar">
+        <van-icon name="friends-o" size="60rpx" color="#1989fa" />
+      </view>
+      <view class="child-detail">
+        <text class="child-name">{{ currentChild.childName }}</text>
+        <text class="child-age">{{ currentChild.gender === 1 ? '男' : '女' }} · {{ currentChild.birthDate }}</text>
+      </view>
+      <van-button type="default" size="small" catchtap="switchChild">切换</van-button>
+    </view>
+  </view>
+
+  <!-- 无儿童提示 -->
+  <view class="no-child" wx:else>
+    <van-empty description="暂无儿童档案">
+      <van-button round type="primary" bind:tap="goToAddChild">添加儿童</van-button>
+    </van-empty>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry">
+    <view class="entry-item" bind:tap="goToAppointment">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <van-icon name="calendar-o" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">疫苗预约</text>
+    </view>
+    <view class="entry-item" bind:tap="goToPlan">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <van-icon name="notes-o" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">接种计划</text>
+    </view>
+    <view class="entry-item" bind:tap="goToRecord">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <van-icon name="records" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">接种记录</text>
+    </view>
+    <view class="entry-item" bind:tap="goToChildList">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+        <van-icon name="manager-o" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">儿童档案</text>
+    </view>
+    <view class="entry-item" bind:tap="goToPurchasedPlan">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <van-icon name="goods-collect-o" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">购买方案</text>
+    </view>
+    <view class="entry-item" bind:tap="goToMyPlans">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+        <van-icon name="completed" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">已购方案</text>
+    </view>
+    <view class="entry-item" bind:tap="goToKnowledge">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+        <van-icon name="description" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">疫苗知识</text>
+    </view>
+  </view>
+
+  <!-- 待接种疫苗 -->
+  <view class="section" wx:if="{{ currentChild && pendingVaccines.length > 0 }}">
+    <view class="section-header">
+      <text class="section-title">待接种疫苗</text>
+      <text class="section-more" bind:tap="goToPlan">查看更多</text>
+    </view>
+    <view class="vaccine-list">
+      <view class="vaccine-item" wx:for="{{ pendingVaccines }}" wx:key="id">
+        <view class="vaccine-info">
+          <text class="vaccine-name">{{ item.vaccineName }}</text>
+          <text class="vaccine-dose">第{{ item.doseNumber }}剂</text>
+        </view>
+        <view class="vaccine-action">
+          <text class="vaccine-age">{{ item.minAge }}个月</text>
+          <van-button size="small" type="primary" bind:tap="handleQuickAppointment" data-vaccine="{{ item }}">立即预约</van-button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近期预约 -->
+  <view class="section" wx:if="{{ currentChild && recentAppointments.length > 0 }}">
+    <view class="section-header">
+      <text class="section-title">近期预约</text>
+      <text class="section-more" bind:tap="goToAppointmentList">查看更多</text>
+    </view>
+    <view class="appointment-list">
+      <view class="appointment-item" wx:for="{{ recentAppointments }}" wx:key="id">
+        <view class="appointment-date">
+          <text class="date-day">{{ item.day }}</text>
+          <text class="date-month">{{ item.month }}</text>
+        </view>
+        <view class="appointment-info">
+          <text class="appointment-vaccine">{{ item.vaccineName }}</text>
+          <text class="appointment-clinic">{{ item.clinicName }}</text>
+          <text class="appointment-time">{{ item.appointmentDate }} {{ item.timeSlot }}</text>
+        </view>
+        <view class="appointment-status">
+          <van-tag type="{{ item.status === 1 ? 'warning' : item.status === 2 ? 'success' : 'default' }}">
+            {{ item.status === 0 ? '待确认' : item.status === 1 ? '已确认' : item.status === 2 ? '已完成' : '已取消' }}
+          </van-tag>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 接种提醒 -->
+  <view class="tips-card" wx:if="{{ currentChild }}">
+    <view class="tips-header">
+      <van-icon name="info-o" size="36rpx" color="#ff976a" />
+      <text class="tips-title">温馨提示</text>
+    </view>
+    <text class="tips-content">• 接种前请确保儿童身体健康</text>
+    <text class="tips-content">• 接种后需留观30分钟</text>
+    <text class="tips-content">• 请携带儿童预防接种证</text>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

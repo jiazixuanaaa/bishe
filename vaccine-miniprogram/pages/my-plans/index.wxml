@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 方案列表 -->
+  <view class="plan-list" wx:if="{{ !loading && plans.length > 0 }}">
+    <view class="plan-card" wx:for="{{ plans }}" wx:key="id" bindtap="viewPlanDetail" data-plan="{{ item }}">
+      <view class="plan-header">
+        <view class="plan-title">
+          <text class="plan-name">{{ item.planName }}</text>
+          <van-tag type="{{ item.statusType }}" size="medium">{{ item.statusText }}</van-tag>
+        </view>
+        <text class="plan-no">{{ item.planNo }}</text>
+      </view>
+
+      <view class="plan-info">
+        <view class="info-row">
+          <text class="label">儿童：</text>
+          <text class="value">{{ item.childName }}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">疫苗数量：</text>
+          <text class="value">{{ item.totalVaccines }}针 (已完成{{ item.completedVaccines }}针)</text>
+        </view>
+        <view class="info-row">
+          <text class="label">参考费用：</text>
+          <text class="value highlight">{{ item.priceText }}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">选择时间：</text>
+          <text class="value">{{ item.createTimeText }}</text>
+        </view>
+      </view>
+
+      <view class="plan-footer">
+        <text class="view-detail">查看详情</text>
+        <van-icon name="arrow" color="#999" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{ !loading && plans.length === 0 }}">
+    <van-empty description="暂无已选择的方案">
+      <van-button round type="primary" size="small" bindtap="goToBuyPlan">去选择方案</van-button>
+    </van-empty>
+  </view>
+</view>

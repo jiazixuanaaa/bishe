@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="detail-card">
+    <view class="card-header">
+      <view class="avatar">
+        <van-icon name="{{ detail.gender === 1 ? 'user-o' : 'friends-o' }}" size="60rpx" color="#1989fa" />
+      </view>
+      <view class="header-info">
+        <text class="child-name">{{ detail.childName }}</text>
+        <text class="child-gender">{{ detail.gender === 1 ? '男' : '女' }}</text>
+      </view>
+    </view>
+
+    <van-cell-group>
+      <van-cell title="出生日期" value="{{ detail.birthDate }}" />
+      <van-cell title="身份证号" value="{{ detail.idCard }}" />
+      <!-- <van-cell title="出生地" value="{{ detail.birthPlace || '未填写' }}" /> -->
+      <van-cell title="现住址" value="{{ detail.address || '未填写' }}" />
+      <van-cell title="联系电话" value="{{ detail.guardianPhone || '未填写' }}" />
+      <!-- <van-cell title="备注" value="{{ detail.remark || '无' }}" /> -->
+    </van-cell-group>
+  </view>
+
+  <view class="action-btns">
+    <van-button type="primary" round block bind:tap="goToEdit">编辑资料</van-button>
+  </view>
+</view>

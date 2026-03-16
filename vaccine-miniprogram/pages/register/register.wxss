@@ -1,0 +1,47 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 40rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 80rpx;
+  color: #fff;
+}
+
+.title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.form {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+
+.btn-group {
+  margin-top: 40rpx;
+}
+
+.footer {
+  margin-top: 30rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.link {
+  color: #1989fa;
+  margin-left: 10rpx;
+}

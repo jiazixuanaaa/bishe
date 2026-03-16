@@ -1,0 +1,102 @@
+.container {
+  min-height: 100vh;
+  background: #f0f2f8;
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.child-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.child-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.child-card.active {
+  border: 2rpx solid #1989fa;
+  background: linear-gradient(135deg, rgba(25, 137, 250, 0.05) 0%, rgba(25, 137, 250, 0.1) 100%);
+}
+
+.child-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.child-avatar {
+  width: 90rpx;
+  height: 90rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.child-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.child-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.child-gender {
+  font-size: 24rpx;
+  color: #999;
+  padding: 4rpx 12rpx;
+  background: #f0f0f0;
+  border-radius: 8rpx;
+}
+
+.child-selected {
+  margin-left: 20rpx;
+}
+
+.child-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+}
+
+.detail-item {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.label {
+  color: #999;
+}
+
+.value {
+  color: #333;
+}
+
+.child-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.add-btn {
+  position: fixed;
+  bottom: 100rpx;
+  left: 20rpx;
+  right: 20rpx;
+}

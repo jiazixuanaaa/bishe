@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" modified="2026-03-16" agent="draw.io" type="device">
+  <diagram name="家长用户用例图" id="usecase-parent">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- 系统边界 -->
+        <mxCell id="2" value="儿童疫苗接种管理系统（家长端）" style="shape=umlFrame;whiteSpace=wrap;html=1;width=500;height=580;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="500" height="580" as="geometry"/>
+        </mxCell>
+        <!-- 家长角色 -->
+        <mxCell id="3" value="家长用户" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="270" width="40" height="60" as="geometry"/>
+        </mxCell>
+        <!-- 用例 -->
+        <mxCell id="10" value="微信登录" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="40" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="手机号注册登录" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="添加儿童档案" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="110" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="管理儿童档案" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="110" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="查看疫苗列表" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="180" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="在线预约接种" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="180" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="取消预约" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="250" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="查看接种记录" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="250" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="接种提醒通知" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="320" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="查看疫苗方案" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="320" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="购买疫苗方案" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="390" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="浏览知识科普" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="390" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="发布社区动态" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="310" y="460" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="互动评论点赞" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="460" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="个人信息管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="400" y="530" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <!-- 关联线 -->
+        <mxCell id="30" style="endArrow=none;" edge="1" source="3" target="10" parent="1"/>
+        <mxCell id="31" style="endArrow=none;" edge="1" source="3" target="11" parent="1"/>
+        <mxCell id="32" style="endArrow=none;" edge="1" source="3" target="12" parent="1"/>
+        <mxCell id="33" style="endArrow=none;" edge="1" source="3" target="13" parent="1"/>
+        <mxCell id="34" style="endArrow=none;" edge="1" source="3" target="14" parent="1"/>
+        <mxCell id="35" style="endArrow=none;" edge="1" source="3" target="15" parent="1"/>
+        <mxCell id="36" style="endArrow=none;" edge="1" source="3" target="16" parent="1"/>
+        <mxCell id="37" style="endArrow=none;" edge="1" source="3" target="17" parent="1"/>
+        <mxCell id="38" style="endArrow=none;" edge="1" source="3" target="18" parent="1"/>
+        <mxCell id="39" style="endArrow=none;" edge="1" source="3" target="19" parent="1"/>
+        <mxCell id="40" style="endArrow=none;" edge="1" source="3" target="20" parent="1"/>
+        <mxCell id="41" style="endArrow=none;" edge="1" source="3" target="21" parent="1"/>
+        <mxCell id="42" style="endArrow=none;" edge="1" source="3" target="22" parent="1"/>
+        <mxCell id="43" style="endArrow=none;" edge="1" source="3" target="23" parent="1"/>
+        <mxCell id="44" style="endArrow=none;" edge="1" source="3" target="24" parent="1"/>
+        <!-- include关系 -->
+        <mxCell id="50" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;" edge="1" source="15" target="14" parent="1"/>
+        <mxCell id="51" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;" edge="1" source="20" target="19" parent="1"/>
+        <mxCell id="52" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;" edge="1" source="23" target="22" parent="1"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

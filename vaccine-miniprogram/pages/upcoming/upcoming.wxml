@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 儿童信息卡片 -->
+  <view class="child-card">
+    <view class="child-info">
+      <view class="child-avatar">
+        <van-icon name="friends-o" size="60rpx" color="#1989fa" />
+      </view>
+      <view class="child-detail">
+        <text class="child-name">{{ child.childName }}</text>
+        <text class="child-age">{{ child.gender === 1 ? '男' : '女' }} · {{ child.ageText }}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示卡片 -->
+  <view class="tip-card">
+    <view class="tip-icon">
+      <van-icon name="info-o" size="36rpx" color="#ff976a" />
+    </view>
+    <view class="tip-content">
+      <text class="tip-title">近期待接种疫苗</text>
+      <text class="tip-desc">以下是宝宝近30天内需要接种的疫苗，请及时预约接种</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 疫苗列表 -->
+  <view class="vaccine-list" wx:if="{{ !loading && upcomingVaccines.length > 0 }}">
+    <view class="vaccine-item" wx:for="{{ upcomingVaccines }}" wx:key="vaccineId">
+      <view class="vaccine-header">
+        <view class="vaccine-name-row">
+          <text class="vaccine-name">{{ item.vaccineName }}</text>
+          <van-tag type="{{ item.statusType }}" size="medium">{{ item.statusText }}</van-tag>
+        </view>
+        <view class="vaccine-info-row">
+          <van-tag plain type="primary" size="small">第{{ item.doseNumber }}剂</van-tag>
+          <van-tag plain type="{{ item.vaccineType === 1 ? 'success' : 'warning' }}" size="small">
+            {{ item.vaccineTypeText }}
+          </van-tag>
+        </view>
+      </view>
+
+      <view class="vaccine-detail">
+        <view class="detail-row" wx:if="{{ item.suggestedDate }}">
+          <text class="detail-label">建议接种时间</text>
+          <text class="detail-value">{{ item.suggestedDate }}</text>
+        </view>
+        <view class="detail-row" wx:if="{{ item.minAge }}">
+          <text class="detail-label">最小接种月龄</text>
+          <text class="detail-value">{{ item.minAge }}个月</text>
+        </view>
+        <view class="detail-row" wx:if="{{ item.description }}">
+          <text class="detail-label">说明</text>
+          <text class="detail-value desc">{{ item.description }}</text>
+        </view>
+      </view>
+
+      <view class="vaccine-action">
+        <van-button type="primary" size="small" round bind:tap="handleAppointment" data-vaccine="{{ item }}">
+          立即预约
+        </van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{ !loading && upcomingVaccines.length === 0 }}">
+    <van-empty description="暂无近期待接种疫苗">
+      <van-button round type="primary" bind:tap="goToFullPlan">查看完整接种计划</van-button>
+    </van-empty>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="bottom-tip" wx:if="{{ !loading && upcomingVaccines.length > 0 }}">
+    <view class="bottom-tip-content">
+      <text class="bottom-tip-text">以上仅为近期待接种疫苗</text>
+      <text class="bottom-tip-link" bind:tap="goToFullPlan">查看完整接种计划 ></text>
+    </view>
+  </view>
+</view>

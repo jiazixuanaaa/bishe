@@ -1,0 +1,20 @@
+{
+  "name": "vaccine-miniprogram",
+  "version": "1.0.0",
+  "description": "婴幼儿疫苗接种系统 - 小程序端",
+  "main": "app.js",
+  "scripts": {},
+  "keywords": [
+    "vaccine",
+    "miniprogram",
+    "wechat"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vant/weapp": "^1.11.6"
+  }
+}
+
+
+

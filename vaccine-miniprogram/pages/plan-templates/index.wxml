@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">接种方案推荐</text>
+    <text class="page-subtitle">根据您的需求选择最适合的接种方案</text>
+  </view>
+
+  <!-- 方案卡片列表 -->
+  <view class="template-list" wx:if="{{ templates.length > 0 }}">
+    <view
+      class="template-card"
+      wx:for="{{ templates }}"
+      wx:key="id"
+      bind:tap="viewTemplateDetail"
+      data-template="{{ item }}"
+    >
+      <!-- 卡片头部 -->
+      <view class="card-header" style="background: {{ item.color }}20;">
+        <view class="card-icon" style="background: {{ item.color }};">
+          <van-icon name="{{ item.icon }}" size="40rpx" color="#fff" />
+        </view>
+        <view class="card-title-area">
+          <text class="card-title">{{ item.templateName }}</text>
+          <view class="recommend-stars">
+            <van-icon
+              wx:for="{{ 5 }}"
+              wx:key="*this"
+              wx:for-item="star"
+              name="{{ star < item.recommendLevel ? 'star' : 'star-o' }}"
+              size="24rpx"
+              color="#ffb800"
+            />
+          </view>
+        </view>
+        <van-icon name="arrow" size="32rpx" color="#999" />
+      </view>
+
+      <!-- 卡片内容 -->
+      <view class="card-body">
+        <text class="target-audience">适合人群：{{ item.targetAudience }}</text>
+        <text class="description">{{ item.description }}</text>
+      </view>
+
+      <!-- 卡片底部 -->
+      <view class="card-footer">
+        <view class="info-item">
+          <van-icon name="medal-o" size="28rpx" color="#666" />
+          <text class="info-text">{{ item.shotsText }}</text>
+        </view>
+        <view class="info-item price">
+          <text class="price-text">{{ item.priceText }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{ !loading && templates.length === 0 }}">
+    <van-empty description="暂无方案模板" />
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip" wx:if="{{ templates.length > 0 }}">
+    <van-icon name="info-o" size="28rpx" color="#999" />
+    <text class="tip-text">以上方案仅供参考，具体接种请咨询医生</text>
+  </view>
+</view>

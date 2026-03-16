@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: vaccine-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: vaccine_management
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      # 初始化脚本
+      - ./database/vaccine_management.sql:/docker-entrypoint-initdb.d/init.sql
+      # 数据持久化
+      - mysql_data:/var/lib/mysql
+    command: 
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-authentication-plugin=mysql_native_password
+    networks:
+      - vaccine-network
+
+  # Redis (可选)
+  # redis:
+  #   image: redis:7.0
+  #   container_name: vaccine-redis
+  #   restart: always
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - vaccine-network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  vaccine-network:
+    driver: bridge
+
+
+

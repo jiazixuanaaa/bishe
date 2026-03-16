@@ -1,0 +1,139 @@
+// pages/record/record.js
+const recordApi = require('../../api/record')
+const planApi = require('../../api/plan')
+const appointmentApi = require('../../api/appointment')
+const Toast = require('../../miniprogram_npm/@vant/weapp/toast/toast')
+const Dialog = require('../../miniprogram_npm/@vant/weapp/dialog/dialog')
+
+Page({
+  data: {
+    activeTab: 'record',
+    recordList: [],
+    planList: [],
+    appointmentList: []
+  },
+
+  onShow() {
+    this.loadData()
+  },
+
+  // Tab切换
+  onTabChange(event) {
+    this.setData({
+      activeTab: event.detail.name
+    })
+    this.loadData()
+  },
+
+  // 加载数据
+  async loadData() {
+    const { activeTab } = this.data
+    if (activeTab === 'record') {
+      await this.loadRecordList()
+    } else if (activeTab === 'plan') {
+      await this.loadPlanList()
+    } else if (activeTab === 'appointment') {
+      await this.loadAppointmentList()
+    }
+  },
+
+  // 加载接种记录
+  async loadRecordList() {
+    try {
+      const app = getApp()
+      const userInfo = app.globalData.userInfo
+
+      if (!userInfo) {
+        Toast.fail('请先登录')
+        return
+      }
+
+      // 获取家长所有儿童的接种记录
+      const list = await recordApi.getParentChildrenRecords(userInfo.id)
+      this.setData({
+        recordList: list || []
+      })
+    } catch (error) {
+      console.error('加载接种记录失败:', error)
+      this.setData({
+        recordList: []
+      })
+    }
+  },
+
+  // 加载接种计划
+  async loadPlanList() {
+    try {
+      const app = getApp()
+      const currentChild = app.globalData.currentChild
+
+      if (!currentChild) {
+        Toast.fail('请先选择儿童')
+        return
+      }
+
+      // 获取儿童的接种计划
+      const list = await planApi.getChildPlan(currentChild.id)
+      this.setData({
+        planList: list || []
+      })
+    } catch (error) {
+      console.error('加载接种计划失败:', error)
+      this.setData({
+        planList: []
+      })
+    }
+  },
+
+  // 加载预约记录
+  async loadAppointmentList() {
+    try {
+      const app = getApp()
+      const userInfo = app.globalData.userInfo
+
+      if (!userInfo) {
+        Toast.fail('请先登录')
+        return
+      }
+
+      // 获取家长的预约记录
+      const list = await appointmentApi.getParentAppointments(userInfo.id)
+      this.setData({
+        appointmentList: list || []
+      })
+    } catch (error) {
+      console.error('加载预约记录失败:', error)
+      this.setData({
+        appointmentList: []
+      })
+    }
+  },
+
+  // 立即预约
+  handleAppointment(e) {
+    const vaccine = e.currentTarget.dataset.vaccine
+    wx.navigateTo({
+      url: `/pages/appointment/vaccine/vaccine?vaccineId=${vaccine.vaccineId}`
+    })
+  },
+
+  // 取消预约
+  handleCancelAppointment(e) {
+    const id = e.currentTarget.dataset.id
+    Dialog.confirm({
+      title: '确认取消',
+      message: '确定要取消这个预约吗？'
+    }).then(async () => {
+      try {
+        await appointmentApi.cancelAppointment(id)
+        Toast.success('取消成功')
+        this.loadAppointmentList()
+      } catch (error) {
+        console.error('取消预约失败:', error)
+        Toast.fail('取消失败')
+      }
+    }).catch(() => {
+      // 用户点击取消
+    })
+  }
+})

@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tabs-wrapper">
+    <van-tabs active="{{ activeTab }}" bind:change="onTabChange" color="#1989fa" line-width="60rpx" sticky>
+      <van-tab title="全部"></van-tab>
+      <van-tab title="待接种"></van-tab>
+      <van-tab title="已完成"></van-tab>
+      <van-tab title="已取消"></van-tab>
+      <van-tab title="已逾期"></van-tab>
+    </van-tabs>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="appointment-list" wx:if="{{ appointmentList.length > 0 }}">
+    <view class="appointment-card {{ item.status === 5 ? 'overdue' : '' }}" wx:for="{{ appointmentList }}" wx:key="id">
+      <!-- 状态标识条 -->
+      <view class="status-bar {{ item.status === 1 ? 'pending' : item.status === 2 ? 'completed' : item.status === 5 ? 'overdue' : 'cancelled' }}"></view>
+      
+      <view class="card-content">
+        <view class="card-header">
+          <view class="vaccine-info">
+            <text class="vaccine-name">{{ item.vaccineName }}</text>
+            <van-tag 
+              type="{{ item.status === 1 ? 'warning' : item.status === 2 ? 'success' : item.status === 5 ? 'danger' : 'default' }}"
+              round>
+              {{ item.status === 1 ? '待接种' : item.status === 2 ? '已完成' : item.status === 5 ? '已逾期' : '已取消' }}
+            </van-tag>
+          </view>
+        </view>
+
+        <!-- 逾期提示 -->
+        <view class="overdue-banner" wx:if="{{ item.status === 5 && item.overdueText }}">
+          <van-icon name="warning-o" size="28rpx" color="#ee0a24" />
+          <text class="overdue-text">{{ item.overdueText }}</text>
+        </view>
+
+        <view class="card-body">
+          <view class="info-row highlight">
+            <van-icon name="calendar-o" size="32rpx" color="#ff976a" />
+            <text class="info-text">{{ item.appointmentDate }} {{ item.timeSlot }}</text>
+          </view>
+          <view class="info-row">
+            <van-icon name="location-o" size="32rpx" color="#07c160" />
+            <text class="info-text">{{ item.clinicName }}</text>
+          </view>
+          <view class="info-row">
+            <van-icon name="friends-o" size="32rpx" color="#1989fa" />
+            <text class="info-text">{{ item.childName }}</text>
+          </view>
+        </view>
+
+        <view class="card-footer" wx:if="{{ item.status === 1 || item.status === 5 }}">
+          <van-button 
+            wx:if="{{ item.status === 1 }}"
+            size="small" 
+            plain
+            round
+            bind:tap="handleCancel" 
+            data-id="{{ item.id }}">
+            取消预约
+          </van-button>
+          <van-button 
+            wx:if="{{ item.status === 5 }}"
+            size="small" 
+            type="primary"
+            round
+            bind:tap="handleRebook" 
+            data-item="{{ item }}">
+            重新预约
+          </van-button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <van-empty wx:else description="暂无预约记录" />
+
+  <!-- 新建预约按钮 -->
+  <view class="fab-button" bind:tap="goToAddAppointment">
+    <van-icon name="plus" size="48rpx" color="#fff" />
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

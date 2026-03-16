@@ -1,0 +1,104 @@
+<!--pages/community/detail/detail.wxml-->
+<view class="container">
+  <!-- 帖子详情 -->
+  <view class="post-detail">
+    <!-- 用户信息 -->
+    <view class="post-header">
+      <image class="avatar" src="{{ post.userAvatar || '/images/default-avatar.png' }}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="username">{{ post.userName }}</text>
+        <text class="time">{{ post.createTime }}</text>
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <text class="title">{{ post.title }}</text>
+
+    <!-- 内容 -->
+    <text class="content">{{ post.content }}</text>
+
+    <!-- 图片 -->
+    <view class="image-list" wx:if="{{ post.imageList && post.imageList.length > 0 }}">
+      <image
+        wx:for="{{ post.imageList }}"
+        wx:for-item="img"
+        wx:key="index"
+        class="post-image"
+        src="{{ img }}"
+        mode="widthFix"
+        bindtap="previewImage"
+        data-url="{{ img }}">
+      </image>
+    </view>
+
+    <!-- 统计和操作 -->
+    <view class="post-actions">
+      <view class="stats">
+        <text>{{ post.viewCount }} 浏览</text>
+        <text>{{ post.commentCount }} 评论</text>
+      </view>
+      <view class="action-btns">
+        <van-button
+          plain
+          type="danger"
+          size="small"
+          icon="{{ post.isLiked ? 'good-job' : 'good-job-o' }}"
+          bindtap="toggleLike">
+          {{ post.isLiked ? '已赞' : '点赞' }} {{ post.likeCount }}
+        </van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="comment-section">
+    <view class="section-title">评论 {{ post.commentCount }}</view>
+
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{ commentList }}" wx:key="id">
+        <image class="comment-avatar" src="{{ item.userAvatar || '/images/default-avatar.png' }}" mode="aspectFill"></image>
+        <view class="comment-content">
+          <view class="comment-header">
+            <text class="comment-username">{{ item.userName }}</text>
+            <text class="comment-time">{{ item.createTime }}</text>
+          </view>
+          <text class="comment-text">
+            <text wx:if="{{ item.replyToUserName }}" class="reply-to">回复 @{{ item.replyToUserName }}：</text>
+            {{ item.content }}
+          </text>
+          <view class="comment-actions">
+            <view class="comment-like" bindtap="toggleCommentLike" data-id="{{ item.id }}" data-liked="{{ item.isLiked }}">
+              <van-icon name="{{ item.isLiked ? 'good-job' : 'good-job-o' }}" size="14px" color="{{ item.isLiked ? '#ee0a24' : '' }}" />
+              <text>{{ item.likeCount }}</text>
+            </view>
+            <text class="comment-reply" bindtap="replyComment" data-id="{{ item.id }}" data-user="{{ item.userName }}">回复</text>
+          </view>
+
+          <!-- 子评论 -->
+          <view class="reply-list" wx:if="{{ item.replies && item.replies.length > 0 }}">
+            <view class="reply-item" wx:for="{{ item.replies }}" wx:for-item="reply" wx:key="id">
+              <text class="reply-username">{{ reply.userName }}</text>
+              <text wx:if="{{ reply.replyToUserName }}" class="reply-to">回复 @{{ reply.replyToUserName }}</text>：
+              <text class="reply-text">{{ reply.content }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <van-empty wx:if="{{ commentList.length === 0 }}" description="暂无评论" />
+  </view>
+
+  <!-- 评论输入框 -->
+  <view class="comment-input-bar">
+    <input
+      class="comment-input"
+      placeholder="{{ replyTo ? '回复 @' + replyTo.userName : '说点什么...' }}"
+      value="{{ commentText }}"
+      bindinput="onCommentInput"
+      confirm-type="send"
+      bindconfirm="sendComment"
+    />
+    <van-button type="primary" size="small" bindtap="sendComment">发送</van-button>
+  </view>
+</view>

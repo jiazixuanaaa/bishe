@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="page-header">
+    <text class="vaccine-name">预约{{ vaccineName }}</text>
+    <text class="clinic-name">{{ clinicName }}</text>
+    <text class="step-tip">选择预约时间</text>
+  </view>
+
+  <view class="form-section">
+    <van-cell-group>
+      <van-field
+        value="{{ selectedDate }}"
+        label="预约日期"
+        placeholder="请选择预约日期"
+        required
+        readonly
+        is-link
+        bind:tap="showDatePicker"
+      />
+      <van-field
+        value="{{ selectedSlot }}"
+        label="预约时段"
+        placeholder="请选择预约时段"
+        required
+        readonly
+        is-link
+        bind:tap="showSlotPicker"
+      />
+    </van-cell-group>
+  </view>
+
+  <view class="footer-btn">
+    <van-button type="primary" round block bind:tap="handleConfirm">
+      下一步
+    </van-button>
+  </view>
+
+  <!-- 日期选择器 -->
+  <van-popup show="{{ showDatePicker }}" position="bottom" bind:close="closeDatePicker">
+    <van-datetime-picker
+      type="date"
+      title="选择预约日期"
+      value="{{ currentDate }}"
+      min-date="{{ minDate }}"
+      max-date="{{ maxDate }}"
+      bind:confirm="onDateConfirm"
+      bind:cancel="closeDatePicker"
+    />
+  </van-popup>
+
+  <!-- 时间段选择器 -->
+  <van-popup show="{{ showSlotPicker }}" position="bottom" bind:close="closeSlotPicker">
+    <van-picker
+      show-toolbar
+      title="选择时间段"
+      columns="{{ timeSlots }}"
+      bind:confirm="onSlotConfirm"
+      bind:cancel="closeSlotPicker"
+    />
+  </van-popup>
+
+  <van-toast id="van-toast" />
+</view>
+

@@ -1,0 +1,197 @@
+.container {
+  min-height: 100vh;
+  background-color: #f0f2f8;
+  padding-bottom: 40rpx;
+}
+
+/* 儿童信息卡片 */
+.child-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.child-info {
+  display: flex;
+  align-items: center;
+}
+
+.child-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.child-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.child-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.child-age {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 提示卡片 */
+.tip-card {
+  background-color: #fff;
+  margin: 20rpx 30rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: flex-start;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.tip-icon {
+  margin-right: 20rpx;
+  margin-top: 4rpx;
+}
+
+.tip-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.tip-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+/* 疫苗列表 */
+.vaccine-list {
+  padding: 0 30rpx;
+}
+
+.vaccine-item {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.vaccine-header {
+  margin-bottom: 20rpx;
+}
+
+.vaccine-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.vaccine-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.vaccine-info-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.vaccine-detail {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: #999;
+  width: 200rpx;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #333;
+  flex: 1;
+}
+
+.detail-value.desc {
+  line-height: 1.6;
+}
+
+.vaccine-action {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+/* 空状态 */
+.empty-container {
+  padding: 100rpx 0;
+}
+
+/* 底部提示 */
+.bottom-tip {
+  margin: 40rpx 30rpx 20rpx;
+  padding: 30rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.bottom-tip-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.bottom-tip-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.bottom-tip-link {
+  font-size: 28rpx;
+  color: #1989fa;
+  font-weight: bold;
+}

@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="form">
+    <van-cell-group>
+      <van-field
+        value="{{ form.nickname }}"
+        label="昵称"
+        placeholder="请输入昵称"
+        required
+        bind:change="onFieldChange"
+        data-field="nickname"
+      />
+
+      <van-field
+        value="{{ form.realName }}"
+        label="真实姓名"
+        placeholder="请输入真实姓名"
+        bind:change="onFieldChange"
+        data-field="realName"
+      />
+
+      <van-field
+        value="{{ form.idCard }}"
+        label="身份证号"
+        placeholder="请输入身份证号"
+        maxlength="18"
+        bind:change="onFieldChange"
+        data-field="idCard"
+      />
+
+      <van-field
+        value="{{ genderText }}"
+        label="性别"
+        placeholder="请选择性别"
+        readonly
+        is-link
+        bind:tap="showGenderPicker"
+      />
+    </van-cell-group>
+
+    <view class="btn-group">
+      <van-button type="primary" round block bind:tap="handleSubmit" loading="{{ loading }}">
+        保存
+      </van-button>
+    </view>
+  </view>
+
+  <!-- 性别选择器 -->
+  <van-popup show="{{ showGender }}" position="bottom" bind:close="closeGenderPicker">
+    <van-picker
+      show-toolbar
+      title="选择性别"
+      columns="{{ genderColumns }}"
+      bind:confirm="onGenderConfirm"
+      bind:cancel="closeGenderPicker"
+    />
+  </van-popup>
+
+  <van-toast id="van-toast" />
+</view>

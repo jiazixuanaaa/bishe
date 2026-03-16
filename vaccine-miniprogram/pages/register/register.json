@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "用户注册",
+  "usingComponents": {
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

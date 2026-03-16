@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" modified="2026-03-16" agent="draw.io" type="device">
+  <diagram name="管理员用例图" id="usecase-admin">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- 系统边界 -->
+        <mxCell id="2" value="儿童疫苗接种管理系统（管理员端）" style="shape=umlFrame;whiteSpace=wrap;html=1;width=480;height=520;fontSize=14;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="480" height="520" as="geometry"/>
+        </mxCell>
+        <!-- 管理员角色 -->
+        <mxCell id="3" value="管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="240" width="40" height="60" as="geometry"/>
+        </mxCell>
+        <!-- 用例 -->
+        <mxCell id="10" value="账号密码登录" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="40" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="首页数据统计" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="110" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="图表分析展示" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="110" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="疫苗信息管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="180" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="新增/编辑疫苗" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="180" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="家长用户管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="250" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="医护人员管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="250" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="门诊信息管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="320" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="号源管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="320" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="知识科普管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="390" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="疫苗方案管理" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="560" y="390" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="系统设置" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="440" y="460" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <!-- 关联线 -->
+        <mxCell id="30" style="endArrow=none;" edge="1" source="3" target="10" parent="1"/>
+        <mxCell id="31" style="endArrow=none;" edge="1" source="3" target="11" parent="1"/>
+        <mxCell id="32" style="endArrow=none;" edge="1" source="3" target="12" parent="1"/>
+        <mxCell id="33" style="endArrow=none;" edge="1" source="3" target="13" parent="1"/>
+        <mxCell id="34" style="endArrow=none;" edge="1" source="3" target="14" parent="1"/>
+        <mxCell id="35" style="endArrow=none;" edge="1" source="3" target="15" parent="1"/>
+        <mxCell id="36" style="endArrow=none;" edge="1" source="3" target="16" parent="1"/>
+        <mxCell id="37" style="endArrow=none;" edge="1" source="3" target="17" parent="1"/>
+        <mxCell id="38" style="endArrow=none;" edge="1" source="3" target="18" parent="1"/>
+        <mxCell id="39" style="endArrow=none;" edge="1" source="3" target="19" parent="1"/>
+        <mxCell id="40" style="endArrow=none;" edge="1" source="3" target="20" parent="1"/>
+        <mxCell id="41" style="endArrow=none;" edge="1" source="3" target="21" parent="1"/>
+        <!-- include -->
+        <mxCell id="50" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;" edge="1" source="14" target="13" parent="1"/>
+        <mxCell id="51" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;" edge="1" source="18" target="17" parent="1"/>
+        <mxCell id="52" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=12;dashed=1;html=1;fontSize=10;" edge="1" source="12" target="11" parent="1"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

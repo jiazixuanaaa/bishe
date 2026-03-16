@@ -1,0 +1,25 @@
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="header-bar" wx:if="{{ messageList.length > 0 }}">
+    <text class="header-title">消息通知</text>
+    <text class="mark-all-btn" bind:tap="markAllAsRead">全部已读</text>
+  </view>
+
+  <view class="message-list" wx:if="{{ messageList.length > 0 }}">
+    <view class="message-item {{ item.isRead ? 'read' : 'unread' }}" wx:for="{{ messageList }}" wx:key="id" bind:tap="markAsRead" data-id="{{ item.id }}">
+      <view class="message-header">
+        <view class="message-icon {{ item.type }}">
+          <van-icon name="{{ item.type === 'appointment' ? 'bell' : item.type === 'record' ? 'records' : 'notes-o' }}" size="36rpx" color="#fff" />
+        </view>
+        <view class="message-title-wrapper">
+          <text class="message-title">{{ item.title }}</text>
+          <view class="unread-dot" wx:if="{{ !item.isRead }}"></view>
+        </view>
+        <text class="message-time">{{ item.createTime }}</text>
+      </view>
+      <view class="message-content">{{ item.content }}</view>
+    </view>
+  </view>
+
+  <van-empty wx:else description="暂无消息" />
+</view>

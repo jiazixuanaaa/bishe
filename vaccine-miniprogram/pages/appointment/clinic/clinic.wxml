@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="page-header" wx:if="{{ vaccineName }}">
+    <text class="vaccine-name">预约{{ vaccineName }}</text>
+    <text class="step-tip">选择接种门诊</text>
+  </view>
+
+  <view class="clinic-list" wx:if="{{ clinicList.length > 0 }}">
+    <view class="clinic-item" wx:for="{{ clinicList }}" wx:key="id" bind:tap="selectClinic" data-clinic="{{ item }}">
+      <view class="clinic-header">
+        <text class="clinic-name">{{ item.clinicName }}</text>
+        <van-icon name="arrow" size="32rpx" color="#999" />
+      </view>
+      <view class="clinic-info">
+        <view class="info-row">
+          <van-icon name="location-o" size="28rpx" color="#999" />
+          <text class="info-text">{{ item.address }}</text>
+        </view>
+        <view class="info-row">
+          <van-icon name="phone-o" size="28rpx" color="#999" />
+          <text class="info-text">{{ item.phone }}</text>
+        </view>
+        <view class="info-row" wx:if="{{ item.businessHours }}">
+          <van-icon name="clock-o" size="28rpx" color="#999" />
+          <text class="info-text">{{ item.businessHours }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <van-empty wx:else description="暂无可用门诊" />
+</view>
+

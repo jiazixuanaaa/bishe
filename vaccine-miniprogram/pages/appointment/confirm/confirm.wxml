@@ -1,0 +1,109 @@
+<view class="container">
+  <view class="page-header">
+    <text class="title">确认预约信息</text>
+    <view class="rebook-tag" wx:if="{{ isRebook }}">
+      <van-tag type="warning">逾期重新预约</van-tag>
+    </view>
+  </view>
+
+  <view class="info-section">
+    <view class="section-title">疫苗信息</view>
+    <van-cell-group>
+      <van-cell title="疫苗名称" value="{{ vaccineName }}" />
+      <van-cell title="接种剂次" value="第{{ doseNumber }}剂" />
+      <van-cell title="疫苗类型">
+        <van-tag slot="right-icon" type="{{ vaccineType === 1 ? 'success' : 'warning' }}">
+          {{ vaccineType === 1 ? '一类疫苗(免费)' : '二类疫苗(自费)' }}
+        </van-tag>
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <view class="info-section">
+    <view class="section-title">儿童信息</view>
+    <van-cell-group>
+      <van-cell title="儿童姓名" value="{{ currentChild.childName }}" />
+      <van-cell title="性别" value="{{ currentChild.gender === 1 ? '男' : '女' }}" wx:if="{{ !isRebook }}" />
+      <van-cell title="出生日期" value="{{ currentChild.birthDate }}" wx:if="{{ !isRebook }}" />
+    </van-cell-group>
+  </view>
+
+  <view class="info-section">
+    <view class="section-title">预约信息</view>
+    <van-cell-group>
+      <van-cell title="门诊" value="{{ clinicName }}" />
+      <van-cell title="预约日期" value="{{ appointmentDate }}" />
+      <van-cell title="预约时段" value="{{ timeSlot }}" />
+    </van-cell-group>
+  </view>
+
+  <!-- 费用信息 -->
+  <view class="info-section fee-section">
+    <view class="section-title">费用信息</view>
+    <van-cell-group>
+      <van-cell title="疫苗费用">
+        <view slot="right-icon" class="fee-value">
+          <text class="fee-text {{ vaccineType === 1 ? 'fee-free' : 'fee-paid' }}">
+            {{ vaccineType === 1 ? '免费' : '¥' + vaccinePrice }}
+          </text>
+        </view>
+      </van-cell>
+      <van-cell title="接种服务费">
+        <view slot="right-icon" class="fee-value">
+          <text class="fee-text fee-free">免费</text>
+        </view>
+      </van-cell>
+    </van-cell-group>
+    <view class="total-fee" wx:if="{{ vaccineType === 2 }}">
+      <text class="total-label">应付金额：</text>
+      <text class="total-value">¥{{ vaccinePrice }}</text>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-title">
+      <van-icon name="info-o" size="32rpx" color="#ff976a" />
+      <text>接种须知</text>
+    </view>
+    <text class="tips-item">• 请携带儿童预防接种证</text>
+    <text class="tips-item">• 确保儿童身体健康，无发热、腹泻等症状</text>
+    <text class="tips-item">• 请提前10分钟到达接种门诊</text>
+    <text class="tips-item">• 接种后需留观30分钟</text>
+    <text class="tips-item" wx:if="{{ vaccineType === 2 }}">• 二类疫苗需在接种时现场缴费</text>
+  </view>
+
+  <view class="footer-btn">
+    <van-button type="primary" round block bind:tap="handleSubmit" loading="{{ loading }}">
+      {{ vaccineType === 1 ? '确认预约' : '确认预约并支付 ¥' + vaccinePrice }}
+    </van-button>
+  </view>
+
+  <!-- 模拟支付弹窗 -->
+  <van-dialog
+    use-slot
+    show="{{ showPayDialog }}"
+    title="模拟支付"
+    show-cancel-button
+    confirm-button-text="确认支付"
+    cancel-button-text="取消"
+    bind:confirm="onPayConfirm"
+    bind:cancel="onPayCancel"
+  >
+    <view class="pay-dialog-content">
+      <view class="pay-amount">
+        <text class="pay-label">支付金额</text>
+        <text class="pay-value">¥{{ vaccinePrice }}</text>
+      </view>
+      <view class="pay-info">
+        <text>疫苗：{{ vaccineName }}</text>
+      </view>
+      <view class="pay-tip">
+        <van-icon name="warning-o" size="28rpx" color="#ff976a" />
+        <text>这是模拟支付，不会产生实际扣款</text>
+      </view>
+    </view>
+  </van-dialog>
+
+  <van-toast id="van-toast" />
+</view>
+

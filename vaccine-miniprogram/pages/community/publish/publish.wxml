@@ -1,0 +1,68 @@
+<!--pages/community/publish/publish.wxml-->
+<view class="container">
+  <van-cell-group>
+    <!-- 标题 -->
+    <van-field
+      value="{{ title }}"
+      label="标题"
+      placeholder="请输入标题"
+      bind:change="onTitleChange"
+      maxlength="50"
+      show-word-limit
+    />
+
+    <!-- 分类 -->
+    <van-field
+      value="{{ categoryText }}"
+      label="分类"
+      placeholder="选择分类"
+      readonly
+      is-link
+      bindtap="showCategoryPicker"
+    />
+
+    <!-- 内容 -->
+    <van-field
+      value="{{ content }}"
+      label="内容"
+      type="textarea"
+      placeholder="分享你的想法..."
+      bind:change="onContentChange"
+      autosize
+      maxlength="500"
+      show-word-limit
+    />
+  </van-cell-group>
+
+  <!-- 图片上传 -->
+  <view class="image-section">
+    <text class="section-label">添加图片（最多3张）</text>
+    <view class="image-list">
+      <view class="image-item" wx:for="{{ imageList }}" wx:key="index">
+        <image class="uploaded-image" src="{{ item }}" mode="aspectFill"></image>
+        <van-icon name="cross" class="delete-btn" bindtap="deleteImage" data-index="{{ index }}" />
+      </view>
+      <view class="upload-btn" wx:if="{{ imageList.length < 3 }}" bindtap="chooseImage">
+        <van-icon name="plus" size="32px" color="#999" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="submit-btn">
+    <van-button type="primary" block round bindtap="submitPost" loading="{{ submitting }}">
+      {{ submitting ? '发布中...' : '发布' }}
+    </van-button>
+  </view>
+
+  <!-- 分类选择器 -->
+  <van-popup show="{{ showCategoryPicker }}" position="bottom" bind:close="closeCategoryPicker">
+    <van-picker
+      show-toolbar
+      title="选择分类"
+      columns="{{ categories }}"
+      bind:confirm="onCategoryConfirm"
+      bind:cancel="closeCategoryPicker"
+    />
+  </van-popup>
+</view>

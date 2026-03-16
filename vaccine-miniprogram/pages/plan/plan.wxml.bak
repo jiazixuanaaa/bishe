@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="page-title">
+    <text class="title-text">接种计划</text>
+    <text class="title-sub">仅显示已购方案的接种计划</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 有已购方案的儿童 -->
+  <view class="children-list" wx:if="{{ !loading && childrenPlans.length > 0 }}">
+    <view class="child-section" wx:for="{{ childrenPlans }}" wx:key="child.id" wx:for-item="childPlan" wx:for-index="idx">
+      <!-- 儿童信息头部 -->
+      <view class="child-header" bindtap="toggleExpand" data-index="{{ idx }}">
+        <view class="child-info-row">
+          <view class="child-avatar">
+            <van-icon name="{{ childPlan.child.gender === 1 ? 'user-o' : 'friends-o' }}" size="40rpx" color="#1989fa" />
+          </view>
+          <view class="child-details">
+            <text class="child-name">{{ childPlan.child.childName }}</text>
+            <text class="child-age">{{ childPlan.child.ageInMonths }}个月</text>
+          </view>
+          <view class="plan-summary">
+            <text class="plan-name">{{ childPlan.plan.planName }}</text>
+            <text class="plan-count">{{ childPlan.items.length }}项疫苗</text>
+          </view>
+          <van-icon name="{{ childPlan.expanded ? 'arrow-up' : 'arrow-down' }}" size="32rpx" color="#999" />
+        </view>
+      </view>
+
+      <!-- 疫苗列表（展开时显示） -->
+      <view class="plan-list" wx:if="{{ childPlan.expanded && childPlan.items.length > 0 }}">
+        <view class="plan-item {{ item.status === 1 ? 'completed' : '' }}" wx:for="{{ childPlan.items }}" wx:key="id">
+          <view class="plan-header">
+            <view class="vaccine-info">
+              <text class="vaccine-name">{{ item.vaccineName }}</text>
+              <text class="vaccine-dose">第{{ item.doseNumber || 1 }}剂</text>
+            </view>
+            <van-tag type="{{ item.status === 0 ? 'warning' : item.status === 1 ? 'success' : 'default' }}">
+              {{ item.status === 0 ? '待接种' : item.status === 1 ? '已接种' : '已跳过' }}
+            </van-tag>
+          </view>
+          <view class="plan-detail">
+            <view class="detail-row">
+              <van-icon name="clock-o" size="32rpx" color="#999" />
+              <text class="detail-text">建议接种年龄：{{ item.suggestedAgeText || '请咨询医生' }}</text>
+            </view>
+            <view class="detail-row" wx:if="{{ item.price !== null && item.price !== undefined }}">
+              <van-icon name="gold-coin-o" size="32rpx" color="#999" />
+              <text class="detail-text">价格：{{ item.price > 0 ? '￥' + item.price : '免费' }}</text>
+            </view>
+          </view>
+          <view class="plan-actions" wx:if="{{ item.status === 0 }}">
+            <van-button size="small" type="primary" bind:tap="handleAppointment" data-item="{{ item }}" data-child="{{ childPlan.child }}">
+              立即预约
+            </van-button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 无疫苗提示 -->
+      <view class="no-plans" wx:if="{{ childPlan.expanded && childPlan.items.length === 0 }}">
+        <text class="no-plans-text">方案中暂无疫苗</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 没有购买方案的儿童 -->
+  <view class="no-plan-section" wx:if="{{ !loading && noPlanChildren.length > 0 }}">
+    <view class="section-title">以下儿童尚未购买方案</view>
+    <view class="no-plan-child" wx:for="{{ noPlanChildren }}" wx:key="id">
+      <view class="child-info-row">
+        <view class="child-avatar">
+          <van-icon name="{{ item.gender === 1 ? 'user-o' : 'friends-o' }}" size="40rpx" color="#999" />
+        </view>
+        <view class="child-details">
+          <text class="child-name">{{ item.childName }}</text>
+          <text class="child-age">{{ item.ageInMonths }}个月</text>
+        </view>
+        <van-button size="small" type="primary" plain bind:tap="goToPurchasePlan" data-child="{{ item }}">
+          去购买方案
+        </van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完全空状态 -->
+  <van-empty wx:if="{{ !loading && childrenPlans.length === 0 && noPlanChildren.length === 0 }}" description="暂无儿童信息">
+    <van-button round type="primary" size="small" bindtap="goAddChild">添加儿童</van-button>
+  </van-empty>
+
+  <van-toast id="van-toast" />
+</view>

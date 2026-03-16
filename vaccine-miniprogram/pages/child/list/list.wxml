@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="child-list" wx:if="{{ childList.length > 0 }}">
+    <view
+      class="child-card {{ currentChild && currentChild.id === item.id ? 'active' : '' }}"
+      wx:for="{{ childList }}"
+      wx:key="id"
+      bind:tap="selectChild"
+      data-child="{{ item }}"
+    >
+      <view class="child-header">
+        <view class="child-avatar">
+          <van-icon name="{{ item.gender === 1 ? 'user-o' : 'friends-o' }}" size="50rpx" color="#1989fa" />
+        </view>
+        <view class="child-info">
+          <text class="child-name">{{ item.childName }}</text>
+          <text class="child-gender">{{ item.gender === 1 ? '男' : '女' }}</text>
+        </view>
+        <view class="child-selected" wx:if="{{ currentChild && currentChild.id === item.id }}">
+          <van-icon name="success" size="36rpx" color="#1989fa" />
+        </view>
+      </view>
+      <view class="child-detail">
+        <view class="detail-item">
+          <text class="label">出生日期：</text>
+          <text class="value">{{ item.birthDate }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="label">身份证号：</text>
+          <text class="value">{{ item.idCard }}</text>
+        </view>
+      </view>
+      <view class="child-actions">
+        <van-button size="small" type="default" catchtap="goToDetail" data-id="{{ item.id }}">查看详情</van-button>
+        <van-button size="small" type="primary" catchtap="goToEdit" data-id="{{ item.id }}">编辑</van-button>
+      </view>
+    </view>
+  </view>
+
+  <van-empty wx:else description="暂无儿童档案" />
+
+  <view class="add-btn">
+    <van-button type="primary" round block icon="plus" bind:tap="goToAdd">添加儿童档案</van-button>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

@@ -1,0 +1,307 @@
+/* pages/purchased-plan/index.wxss */
+.container {
+  padding: 24rpx;
+  padding-bottom: 140rpx;
+  background-color: #f0f2f8;
+  min-height: 100vh;
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 儿童选择器 */
+.child-selector {
+  padding: 20rpx 0;
+}
+
+.child-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.child-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.child-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #e6f7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.child-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.child-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.child-age {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 儿童头部信息 */
+.child-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.change-text {
+  font-size: 28rpx;
+  color: #1989fa;
+}
+
+/* 方案类型选择 */
+.plan-type-selector {
+  background-color: #fff;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.type-option {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.type-option:last-child {
+  border-bottom: none;
+}
+
+.type-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-right: 20rpx;
+}
+
+.type-name {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.type-price {
+  font-size: 28rpx;
+  color: #ff6b35;
+}
+
+/* 价格卡片 */
+.price-card {
+  background-color: #fff;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.price-row.total {
+  padding-top: 20rpx;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.price-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.price-value.highlight {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+.price-divider {
+  height: 1rpx;
+  background-color: #f0f0f0;
+  margin: 16rpx 0;
+}
+
+.vaccine-count {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 12rpx;
+}
+
+/* 疫苗列表 */
+.vaccine-list {
+  background-color: #fff;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.vaccine-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.vaccine-item:last-child {
+  border-bottom: none;
+}
+
+.vaccine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.vaccine-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.vaccine-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.vaccine-dose {
+  font-size: 24rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.vaccine-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.suggest-date {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.vaccine-price {
+  font-size: 28rpx;
+  color: #ff6b35;
+  font-weight: 500;
+}
+
+.vaccine-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.status-text {
+  font-size: 26rpx;
+}
+
+.status-text.completed {
+  color: #07c160;
+}
+
+/* 进度卡片 */
+.progress-card {
+  background-color: #fff;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.progress-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.progress-text {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-top: 12rpx;
+  text-align: center;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  background-color: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.total-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-price .label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.total-price .price {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}

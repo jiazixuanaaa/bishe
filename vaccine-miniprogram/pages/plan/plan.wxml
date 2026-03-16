@@ -1,0 +1,321 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">接种计划</text>
+    <text class="page-subtitle">宝宝的完整疫苗接种时间表</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 有已购方案的儿童 -->
+  <view class="children-list" wx:if="{{ !loading && childrenPlans.length > 0 }}">
+    <view class="child-section" wx:for="{{ childrenPlans }}" wx:key="child.id" wx:for-item="childPlan" wx:for-index="idx">
+      <!-- 儿童信息卡片 -->
+      <view class="child-card" bindtap="toggleExpand" data-index="{{ idx }}">
+        <view class="child-info">
+          <view class="child-avatar {{ childPlan.child.gender === 1 ? 'boy' : 'girl' }}">
+            <van-icon name="friends-o" size="44rpx" color="#fff" />
+          </view>
+          <view class="child-details">
+            <text class="child-name">{{ childPlan.child.childName }}</text>
+            <text class="child-meta">{{ childPlan.child.ageText }} · {{ childPlan.plan.planName }}</text>
+          </view>
+        </view>
+
+        <!-- 统计数据卡片 -->
+        <view class="stats-section">
+          <view class="stat-item">
+            <text class="stat-value">{{ childPlan.plan.totalPrice || 0 }}元</text>
+            <text class="stat-label">方案总价</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-value">{{ childPlan.completedCount }}/{{ childPlan.completedCount + childPlan.pendingCount }}</text>
+            <text class="stat-label">已接种</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <text class="stat-value">{{ childPlan.completionRate }}%</text>
+            <text class="stat-label">完成度</text>
+          </view>
+        </view>
+
+        <!-- 整体进度条 -->
+        <view class="progress-section">
+          <view class="progress-info">
+            <text class="progress-text">接种进度</text>
+            <text class="progress-percent">{{ childPlan.completionRate }}%</text>
+          </view>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{ childPlan.completionRate }}%"></view>
+          </view>
+          <view class="progress-stats">
+            <text class="stat-text completed">已完成 {{ childPlan.completedCount }}</text>
+            <text class="stat-text pending">待接种 {{ childPlan.pendingCount }}</text>
+          </view>
+        </view>
+
+        <van-icon name="{{ childPlan.expanded ? 'arrow-up' : 'arrow-down' }}" size="32rpx" color="#999" class="expand-icon" />
+      </view>
+
+      <!-- 按年龄段分组的疫苗列表 -->
+      <view class="age-groups" wx:if="{{ childPlan.expanded && childPlan.ageGroups.length > 0 }}">
+        <view class="age-group" wx:for="{{ childPlan.ageGroups }}" wx:key="ageRange" wx:for-item="group">
+          <!-- 年龄段标题 -->
+          <view class="age-group-header">
+            <view class="age-badge">
+              <van-icon name="clock-o" size="28rpx" color="#fff" />
+              <text class="age-text">{{ group.ageRange }}</text>
+            </view>
+            <view class="age-stats">
+              <text class="age-stat">{{ group.completedCount }}/{{ group.totalCount }}</text>
+            </view>
+          </view>
+
+          <!-- 该年龄段的疫苗列表 -->
+          <view class="vaccine-list">
+            <view class="vaccine-item {{ item.status === 1 ? 'completed' : item.status === 0 ? 'pending' : 'skipped' }}" wx:for="{{ group.vaccines }}" wx:key="id" bindtap="showVaccineInfo" data-item="{{ item }}" data-child="{{ childPlan.child }}">
+              <!-- 状态图标 -->
+              <view class="status-icon {{ item.status === 1 ? 'completed' : item.status === 0 ? 'pending' : 'skipped' }}">
+                <van-icon wx:if="{{ item.status === 1 }}" name="success" size="32rpx" color="#fff" />
+                <van-icon wx:elif="{{ item.status === 0 }}" name="clock-o" size="32rpx" color="#fff" />
+                <van-icon wx:else name="cross" size="32rpx" color="#fff" />
+              </view>
+
+              <!-- 疫苗信息 -->
+              <view class="vaccine-content">
+                <view class="vaccine-header">
+                  <text class="vaccine-name">{{ item.vaccineName }}</text>
+                  <text class="vaccine-dose">第{{ item.doseNumber || 1 }}剂</text>
+                  <!-- 库存状态标签 -->
+                  <van-tag wx:if="{{ item.stockStatus === 0 }}" type="danger" size="medium">缺货</van-tag>
+                  <van-tag wx:elif="{{ item.stockStatus === 1 }}" type="warning" size="medium">低库存</van-tag>
+                  <van-tag wx:elif="{{ item.stockStatus === 2 }}" type="warning" size="medium">即将过期</van-tag>
+                </view>
+
+                <view class="vaccine-info">
+                  <!-- 已接种显示接种日期 -->
+                  <view class="info-row" wx:if="{{ item.status === 1 && item.vaccinationDate }}">
+                    <van-icon name="passed" size="24rpx" color="#07c160" />
+                    <text class="info-text success">已于 {{ item.vaccinationDate }} 接种</text>
+                  </view>
+
+                  <!-- 待接种显示建议时间 -->
+                  <view class="info-row" wx:if="{{ item.status === 0 }}">
+                    <van-icon name="clock-o" size="24rpx" color="#ff976a" />
+                    <text class="info-text">建议：{{ item.suggestedAgeText }}</text>
+                  </view>
+
+                  <!-- 参考价格信息 -->
+                  <view class="info-row" wx:if="{{ item.price !== null && item.price !== undefined }}">
+                    <van-icon name="gold-coin-o" size="24rpx" color="#ffa940" />
+                    <text class="info-text">参考价格: {{ item.price > 0 ? '￥' + item.price : '免费' }}</text>
+                  </view>
+                </view>
+
+                <!-- 待接种的显示预约按钮 -->
+                <view class="vaccine-action" wx:if="{{ item.status === 0 }}">
+                  <van-button
+                    size="small"
+                    type="default"
+                    plain
+                    round
+                    catch:tap="handleAppointment"
+                    data-item="{{ item }}"
+                    data-child="{{ childPlan.child }}">
+                    预约
+                  </van-button>
+                </view>
+              </view>
+
+              <!-- 点击查看提示 -->
+              <view class="view-detail-hint">
+                <van-icon name="arrow" size="24rpx" color="#ccc" />
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 方案外接种记录提示 -->
+        <view class="outside-tip-card" wx:if="{{ childPlan.outsideRecords && childPlan.outsideRecords.length > 0 }}" catchtap="goToRecords" data-child="{{ childPlan.child }}">
+          <view class="tip-card-content">
+            <view class="tip-icon">
+              <van-icon name="info-o" size="40rpx" color="#1989fa" />
+            </view>
+            <view class="tip-text-wrapper">
+              <text class="tip-title">宝宝还有 {{ childPlan.outsideRecords.length }} 条方案外的接种记录</text>
+              <text class="tip-subtitle">点击查看完整接种记录</text>
+            </view>
+            <view class="tip-arrow">
+              <van-icon name="arrow" size="24rpx" color="#999" />
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 无疫苗提示 -->
+      <view class="empty-hint" wx:if="{{ childPlan.expanded && childPlan.ageGroups.length === 0 }}">
+        <van-icon name="info-o" size="40rpx" color="#ccc" />
+        <text class="empty-text">方案中暂无疫苗</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 没有选择方案的儿童 -->
+  <view class="no-plan-section" wx:if="{{ !loading && noPlanChildren.length > 0 }}">
+    <view class="section-header">
+      <van-icon name="warning-o" size="32rpx" color="#ff976a" />
+      <text class="section-title">以下儿童尚未选择方案</text>
+    </view>
+    <view class="no-plan-list">
+      <view class="no-plan-card" wx:for="{{ noPlanChildren }}" wx:key="id">
+        <view class="child-info">
+          <view class="child-avatar gray">
+            <van-icon name="friends-o" size="40rpx" color="#999" />
+          </view>
+          <view class="child-details">
+            <text class="child-name">{{ item.childName }}</text>
+            <text class="child-meta">{{ item.ageText }}</text>
+          </view>
+        </view>
+        <van-button
+          size="small"
+          type="primary"
+          plain
+          round
+          bind:tap="goToPurchasePlan"
+          data-child="{{ item }}">
+          选择方案
+        </van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完全空状态 -->
+  <view class="empty-state" wx:if="{{ !loading && childrenPlans.length === 0 && noPlanChildren.length === 0 }}">
+    <van-empty description="暂无儿童信息">
+      <van-button round type="primary" size="small" bindtap="goAddChild">添加儿童</van-button>
+    </van-empty>
+  </view>
+
+  <!-- 疫苗详情弹窗 -->
+  <van-popup
+    show="{{ showVaccineDetail }}"
+    round
+    closeable
+    close-icon="close"
+    position="bottom"
+    custom-style="height: 70%;"
+    bind:close="closeVaccineDetail">
+    <view class="vaccine-detail-popup" wx:if="{{ selectedVaccine }}">
+      <!-- 弹窗标题 -->
+      <view class="popup-header">
+        <text class="popup-title">{{ selectedVaccine.vaccineName }}</text>
+        <van-tag type="{{ selectedVaccine.vaccineType === 1 ? 'primary' : 'warning' }}" size="medium">
+          {{ selectedVaccine.vaccineType === 1 ? '一类疫苗' : '二类疫苗' }}
+        </van-tag>
+      </view>
+
+      <!-- 疫苗基本信息 -->
+      <view class="detail-section">
+        <view class="section-title">基本信息</view>
+        <view class="detail-card">
+          <view class="detail-row">
+            <text class="detail-label">疫苗名称</text>
+            <text class="detail-value">{{ selectedVaccine.vaccineName }}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">接种剂次</text>
+            <text class="detail-value">第{{ selectedVaccine.doseNumber || 1 }}剂</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">建议接种</text>
+            <text class="detail-value">{{ selectedVaccine.suggestedAgeText }}</text>
+          </view>
+          <view class="detail-row" wx:if="{{ selectedVaccine.price !== null && selectedVaccine.price !== undefined }}">
+            <text class="detail-label">参考价格</text>
+            <text class="detail-value price">{{ selectedVaccine.price > 0 ? '￥' + selectedVaccine.price : '免费' }}</text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">接种状态</text>
+            <text class="detail-value {{ selectedVaccine.status === 1 ? 'success' : selectedVaccine.status === 0 ? 'warning' : 'info' }}">
+              {{ selectedVaccine.status === 1 ? '已接种' : selectedVaccine.status === 0 ? '待接种' : '已跳过' }}
+            </text>
+          </view>
+          <view class="detail-row" wx:if="{{ selectedVaccine.status === 1 && selectedVaccine.vaccinationDate }}">
+            <text class="detail-label">接种日期</text>
+            <text class="detail-value">{{ selectedVaccine.vaccinationDate }}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 库存信息 -->
+      <view class="detail-section" wx:if="{{ selectedVaccine.stockInfo }}">
+        <view class="section-title">库存信息</view>
+        <view class="detail-card {{ selectedVaccine.stockInfo.stockStatus === 0 ? 'warning-card' : selectedVaccine.stockInfo.stockStatus === 1 ? 'warning-card' : '' }}">
+          <view class="detail-row">
+            <text class="detail-label">库存状态</text>
+            <text class="detail-value {{ selectedVaccine.stockInfo.stockStatus === 0 ? 'warning' : selectedVaccine.stockInfo.stockStatus === 1 ? 'warning' : selectedVaccine.stockInfo.stockStatus === 2 ? 'warning' : 'success' }}">
+              {{ selectedVaccine.stockInfo.stockStatusText }}
+            </text>
+          </view>
+          <view class="detail-row">
+            <text class="detail-label">可用数量</text>
+            <text class="detail-value {{ selectedVaccine.stockInfo.totalAvailable > 0 ? 'success' : 'warning' }}">
+              {{ selectedVaccine.stockInfo.totalAvailable || 0 }}支
+            </text>
+          </view>
+          <view class="detail-row" wx:if="{{ selectedVaccine.stockInfo.nearestExpiryDate }}">
+            <text class="detail-label">最近效期</text>
+            <text class="detail-value">{{ selectedVaccine.stockInfo.nearestExpiryDate }}</text>
+          </view>
+          <view class="detail-row" wx:if="{{ selectedVaccine.stockInfo.clinicName }}">
+            <text class="detail-label">门诊名称</text>
+            <text class="detail-value">{{ selectedVaccine.stockInfo.clinicName }}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 疫苗描述 -->
+      <view class="detail-section" wx:if="{{ selectedVaccine.description }}">
+        <view class="section-title">疫苗说明</view>
+        <view class="description-card">
+          <text class="description-text">{{ selectedVaccine.description }}</text>
+        </view>
+      </view>
+
+      <!-- 禁忌症 -->
+      <view class="detail-section" wx:if="{{ selectedVaccine.contraindication }}">
+        <view class="section-title warning">禁忌症</view>
+        <view class="description-card warning-card">
+          <text class="description-text">{{ selectedVaccine.contraindication }}</text>
+        </view>
+      </view>
+
+      <!-- 接种后注意事项 -->
+      <view class="detail-section" wx:if="{{ selectedVaccine.precautions }}">
+        <view class="section-title info">接种后注意事项</view>
+        <view class="description-card info-card">
+          <text class="description-text">{{ selectedVaccine.precautions }}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="popup-actions" wx:if="{{ selectedVaccine.status === 0 }}">
+        <van-button
+          type="primary"
+          round
+          block
+          bind:click="handleAppointment"
+          data-item="{{ selectedVaccine }}">
+          立即预约接种
+        </van-button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-toast id="van-toast" />
+</view>

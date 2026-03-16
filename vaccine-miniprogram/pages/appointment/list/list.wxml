@@ -1,0 +1,111 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">近期待办</text>
+    <text class="page-subtitle">需要尽快接种的疫苗（未来3个月内）</text>
+  </view>
+
+  <!-- 当前儿童信息 -->
+  <view class="child-selector" wx:if="{{ currentChild }}" bind:tap="switchChild">
+    <view class="child-info">
+      <view class="child-avatar {{ currentChild.gender === 1 ? 'boy' : 'girl' }}">
+        <van-icon name="friends-o" size="40rpx" color="#fff" />
+      </view>
+      <view class="child-details">
+        <text class="child-name">{{ currentChild.childName }}</text>
+        <text class="child-meta">{{ currentChild.ageText }}</text>
+      </view>
+    </view>
+    <view class="switch-btn">
+      <text class="switch-text">切换</text>
+      <van-icon name="arrow" size="24rpx" color="#999" />
+    </view>
+  </view>
+
+  <!-- 无儿童提示 -->
+  <view class="no-child-tip" wx:if="{{ !currentChild }}">
+    <van-empty description="请先添加儿童档案">
+      <van-button round type="primary" size="small" bind:tap="goToAddChild">添加儿童</van-button>
+    </van-empty>
+  </view>
+
+  <!-- 待接种疫苗列表 -->
+  <view class="vaccine-list" wx:if="{{ currentChild && pendingVaccines.length > 0 }}">
+    <view class="list-header">
+      <text class="list-title">近期待接种</text>
+      <text class="list-count">共{{ pendingVaccines.length }}项</text>
+    </view>
+
+    <view class="timeline-container">
+      <view class="timeline-item {{ item.isOverdue ? 'overdue' : 'pending' }}" wx:for="{{ pendingVaccines }}" wx:key="id">
+        <!-- 时间轴节点 -->
+        <view class="timeline-node">
+          <view class="timeline-dot {{ item.isOverdue ? 'overdue' : 'pending' }}">
+            <van-icon name="{{ item.isOverdue ? 'warning-o' : 'clock-o' }}" size="24rpx" color="#fff" />
+          </view>
+          <view class="timeline-line" wx:if="{{ index < pendingVaccines.length - 1 }}"></view>
+        </view>
+
+        <!-- 疫苗卡片 -->
+        <view class="vaccine-card">
+          <!-- 逾期标签 -->
+          <view class="overdue-badge" wx:if="{{ item.isOverdue }}">
+            <van-icon name="warning-o" size="24rpx" color="#fff" />
+            <text class="overdue-text">已逾期</text>
+          </view>
+
+          <view class="card-header">
+            <view class="vaccine-title">
+              <text class="vaccine-name">{{ item.vaccineName }}</text>
+              <text class="vaccine-dose">第{{ item.doseNumber || 1 }}剂</text>
+            </view>
+            <van-tag type="{{ item.vaccineType === 1 ? 'primary' : 'warning' }}" plain round>
+              {{ item.vaccineType === 1 ? '一类疫苗' : '二类疫苗' }}
+            </van-tag>
+          </view>
+
+          <view class="card-body">
+            <view class="info-row">
+              <van-icon name="clock-o" size="28rpx" color="#ff976a" />
+              <text class="info-text">建议接种：{{ item.suggestedAgeText || '请咨询医生' }}</text>
+            </view>
+            <view class="info-row" wx:if="{{ item.price !== null && item.price !== undefined }}">
+              <van-icon name="gold-coin-o" size="28rpx" color="#ffa940" />
+              <text class="info-text price">{{ item.price > 0 ? '￥' + item.price : '免费' }}</text>
+            </view>
+            <view class="info-row" wx:if="{{ item.description }}">
+              <van-icon name="info-o" size="28rpx" color="#999" />
+              <text class="info-text desc">{{ item.description }}</text>
+            </view>
+          </view>
+
+          <view class="card-footer">
+            <van-button
+              type="primary"
+              size="large"
+              round
+              block
+              bind:tap="handleAppointment"
+              data-vaccine="{{ item }}">
+              立即预约接种
+            </van-button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无待接种疫苗 -->
+  <view class="empty-state" wx:if="{{ currentChild && pendingVaccines.length === 0 && !loading }}">
+    <van-empty description="近期暂无需要接种的疫苗">
+      <van-button round type="default" size="small" bind:tap="goToPlan">查看完整接种计划</van-button>
+    </van-empty>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

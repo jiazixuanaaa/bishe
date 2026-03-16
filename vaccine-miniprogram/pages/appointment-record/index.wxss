@@ -1,0 +1,150 @@
+.container {
+  min-height: 100vh;
+  background: #f7f8fa;
+  padding-bottom: 120rpx;
+}
+
+.tabs-wrapper {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 预约列表 */
+.appointment-list {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.appointment-card {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.appointment-card.overdue {
+  border: 2rpx solid #ffebee;
+}
+
+/* 状态标识条 */
+.status-bar {
+  height: 8rpx;
+  width: 100%;
+}
+
+.status-bar.pending {
+  background: linear-gradient(90deg, #ff976a 0%, #ff6b6b 100%);
+}
+
+.status-bar.completed {
+  background: linear-gradient(90deg, #07c160 0%, #00d976 100%);
+}
+
+.status-bar.overdue {
+  background: linear-gradient(90deg, #ee0a24 0%, #ff4d4f 100%);
+}
+
+.status-bar.cancelled {
+  background: linear-gradient(90deg, #999 0%, #bbb 100%);
+}
+
+.card-content {
+  padding: 24rpx;
+}
+
+.card-header {
+  margin-bottom: 20rpx;
+}
+
+.vaccine-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vaccine-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+/* 逾期提示横幅 */
+.overdue-banner {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 16rpx;
+  background: #ffebee;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.overdue-text {
+  font-size: 24rpx;
+  color: #ee0a24;
+  font-weight: 500;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.info-row.highlight {
+  padding: 12rpx 16rpx;
+  background: linear-gradient(135deg, #fff5f0 0%, #ffe8e0 100%);
+  border-radius: 8rpx;
+  margin-bottom: 6rpx;
+}
+
+.info-row.highlight .info-text {
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+.info-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+
+/* 悬浮按钮 */
+.fab-button {
+  position: fixed;
+  right: 30rpx;
+  bottom: 100rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+
+.fab-button:active {
+  transform: scale(0.95);
+}

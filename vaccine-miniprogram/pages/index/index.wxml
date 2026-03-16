@@ -1,0 +1,163 @@
+<view class="container">
+  <!-- 当前儿童卡片 -->
+  <view class="child-card" wx:if="{{ currentChild }}">
+    <view class="child-info">
+      <view class="child-avatar">
+        <van-icon name="friends-o" size="60rpx" color="#1989fa" />
+      </view>
+      <view class="child-detail">
+        <text class="child-name">{{ currentChild.childName }}</text>
+        <text class="child-age">{{ currentChild.gender === 1 ? '男' : '女' }} · {{ currentChild.birthDate }}</text>
+      </view>
+      <view class="msg-icon" bindtap="goToMessage">
+        <van-icon name="envelop-o" size="48rpx" color="#fff" />
+        <view class="msg-badge" wx:if="{{ unreadCount > 0 }}">{{ unreadCount > 99 ? '99+' : unreadCount }}</view>
+      </view>
+      <van-button type="default" size="small" catchtap="switchChild">切换</van-button>
+    </view>
+  </view>
+
+  <!-- 无儿童提示 -->
+  <view class="no-child" wx:else>
+    <van-empty description="暂无儿童档案">
+      <van-button round type="primary" bind:tap="goToAddChild">添加儿童</van-button>
+    </van-empty>
+  </view>
+
+  <!-- 接种进度卡片 -->
+  <view class="progress-card" wx:if="{{ currentChild && progressTotal > 0 }}">
+    <view class="progress-header">
+      <van-icon name="chart-trending-o" size="36rpx" color="#1989fa" />
+      <text class="progress-title">接种进度</text>
+      <text class="progress-text">{{ progressDone }}/{{ progressTotal }}针</text>
+    </view>
+    <view class="progress-bar-bg">
+      <view class="progress-bar-fill" style="width: {{ progressPercent }}%"></view>
+    </view>
+    <text class="progress-percent">{{ progressPercent }}%</text>
+  </view>
+
+  <!-- 接种提醒卡片 -->
+  <view class="reminder-card" wx:if="{{ currentChild && pendingVaccines.length > 0 }}">
+    <view class="reminder-header">
+      <view class="reminder-icon">
+        <van-icon name="bell" size="40rpx" color="#ff6b6b" />
+      </view>
+      <text class="reminder-title">宝宝该打疫苗啦！</text>
+    </view>
+    <view class="reminder-content">
+      <view class="vaccine-main-info">
+        <text class="vaccine-main-name">{{ pendingVaccines[0].vaccineName }}</text>
+        <text class="vaccine-main-dose">第{{ pendingVaccines[0].doseNumber }}剂</text>
+      </view>
+      <view class="vaccine-time-info">
+        <text class="time-label">建议接种时间</text>
+        <text class="time-value">{{ pendingVaccines[0].suggestedDate || '请咨询医生' }}</text>
+      </view>
+      <view class="countdown-info" wx:if="{{ pendingVaccines[0].daysLeft !== undefined }}">
+        <text class="countdown-text" wx:if="{{ pendingVaccines[0].daysLeft > 0 }}">距今还有 {{ pendingVaccines[0].daysLeft }} 天</text>
+        <text class="countdown-text overdue" wx:elif="{{ pendingVaccines[0].daysLeft < 0 }}">已逾期 {{ -pendingVaccines[0].daysLeft }} 天</text>
+        <text class="countdown-text today" wx:else>今天</text>
+      </view>
+    </view>
+    <view class="reminder-actions">
+      <van-button type="primary" size="large" round bind:tap="handleQuickAppointment" data-vaccine="{{ pendingVaccines[0] }}">
+        立即预约
+      </van-button>
+      <view class="more-vaccines" wx:if="{{ pendingVaccines.length > 1 }}" bind:tap="goToUpcoming">
+        还有{{ pendingVaccines.length - 1 }}个待接种 >
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口（4个） -->
+  <view class="quick-entry">
+    <view class="entry-item" bind:tap="goToAppointment">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <van-icon name="calendar-o" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">疫苗预约</text>
+    </view>
+    <view class="entry-item" bind:tap="goToPlan">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <van-icon name="notes-o" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">接种计划</text>
+    </view>
+    <view class="entry-item" bind:tap="goToRecord">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <van-icon name="records" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">接种记录</text>
+    </view>
+    <view class="entry-item" bind:tap="goToKnowledge">
+      <view class="entry-icon" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+        <van-icon name="description" size="48rpx" color="#fff" />
+      </view>
+      <text class="entry-text">疫苗知识</text>
+    </view>
+  </view>
+
+  <!-- 近期预约 -->
+  <view class="section" wx:if="{{ currentChild && recentAppointments.length > 0 }}">
+    <view class="section-header">
+      <text class="section-title">近期预约</text>
+      <text class="section-more" bind:tap="goToAppointmentList">查看全部</text>
+    </view>
+    <view class="appointment-list">
+      <view class="appointment-item" wx:for="{{ recentAppointments }}" wx:key="id">
+        <view class="appointment-date">
+          <text class="date-day">{{ item.day }}</text>
+          <text class="date-month">{{ item.month }}</text>
+        </view>
+        <view class="appointment-info">
+          <text class="appointment-vaccine">{{ item.vaccineName }}</text>
+          <text class="appointment-clinic">{{ item.clinicName }}</text>
+          <text class="appointment-time">{{ item.appointmentDate }} {{ item.timeSlot }}</text>
+        </view>
+        <view class="appointment-status">
+          <van-tag type="{{ item.status === 1 ? 'warning' : item.status === 2 ? 'success' : 'default' }}">
+            {{ item.status === 0 ? '待确认' : item.status === 1 ? '已确认' : item.status === 2 ? '已完成' : '已取消' }}
+          </van-tag>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 知识推荐 -->
+  <view class="section" wx:if="{{ knowledgeList.length > 0 }}">
+    <view class="section-header">
+      <text class="section-title">知识推荐</text>
+      <text class="section-more" bind:tap="goToKnowledge">更多</text>
+    </view>
+    <view class="knowledge-list">
+      <view class="knowledge-item" wx:for="{{ knowledgeList }}" wx:key="id" data-id="{{ item.id }}" bindtap="goToKnowledgeDetail">
+        <van-icon name="description" size="36rpx" color="#1989fa" />
+        <text class="knowledge-title">{{ item.title }}</text>
+        <van-icon name="arrow" size="28rpx" color="#ccc" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 社区热帖 -->
+  <view class="section" wx:if="{{ hotPosts.length > 0 }}">
+    <view class="section-header">
+      <text class="section-title">社区热帖</text>
+      <text class="section-more">热门</text>
+    </view>
+    <view class="post-list">
+      <view class="post-item" wx:for="{{ hotPosts }}" wx:key="id" data-id="{{ item.id }}" bindtap="goToPostDetail">
+        <text class="post-title">{{ item.title }}</text>
+        <view class="post-meta">
+          <text class="post-author">{{ item.authorName || '匿名' }}</text>
+          <text class="post-stats">
+            <van-icon name="good-job-o" size="24rpx" /> {{ item.likeCount || 0 }}
+            <van-icon name="chat-o" size="24rpx" /> {{ item.commentCount || 0 }}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

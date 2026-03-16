@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <view class="content" wx:if="{{ !loading && plan }}">
+    <!-- 方案基本信息 -->
+    <view class="plan-header">
+      <view class="header-top">
+        <text class="plan-name">{{ plan.planName }}</text>
+        <van-tag type="{{ plan.statusType }}" size="large">{{ plan.statusText }}</van-tag>
+      </view>
+      <text class="plan-no">方案编号：{{ plan.planNo }}</text>
+    </view>
+
+    <!-- 方案统计 -->
+    <view class="plan-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{ plan.totalVaccines }}</text>
+        <text class="stat-label">疫苗总数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value success">{{ plan.completedVaccines }}</text>
+        <text class="stat-label">已接种</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value warning">{{ plan.totalVaccines - plan.completedVaccines }}</text>
+        <text class="stat-label">待接种</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value price">{{ plan.priceText }}</text>
+        <text class="stat-label">预计费用</text>
+      </view>
+    </view>
+
+    <!-- 方案信息 -->
+    <view class="info-card">
+      <view class="card-title">方案信息</view>
+      <view class="info-row">
+        <text class="label">购买时间</text>
+        <text class="value">{{ plan.createTimeText }}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">支付时间</text>
+        <text class="value">{{ plan.payTimeText }}</text>
+      </view>
+      <view class="info-row" wx:if="{{ plan.remark }}">
+        <text class="label">备注</text>
+        <text class="value">{{ plan.remark }}</text>
+      </view>
+    </view>
+
+    <!-- 疫苗列表 -->
+    <view class="vaccine-card">
+      <view class="card-title">接种疫苗列表（共{{ items.length }}针）</view>
+      <view class="vaccine-list">
+        <view class="vaccine-item {{ item.status === 0 ? 'clickable' : '' }}"
+              wx:for="{{ items }}"
+              wx:key="id"
+              bindtap="onVaccineClick"
+              data-item="{{ item }}">
+          <view class="vaccine-header">
+            <view class="vaccine-name-row">
+              <text class="vaccine-name">{{ item.vaccineName }}</text>
+              <text class="vaccine-dose">第{{ item.doseNumber }}剂</text>
+            </view>
+            <van-tag type="{{ item.statusType }}" size="medium">{{ item.statusText }}</van-tag>
+          </view>
+          <view class="vaccine-info">
+            <view class="info-item">
+              <text class="info-label">疫苗类型：</text>
+              <text class="info-value">{{ item.vaccineTypeText }}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">建议月龄：</text>
+              <text class="info-value">{{ item.suggestedMonth }}个月</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">建议日期：</text>
+              <text class="info-value">{{ item.suggestedDateText }}</text>
+            </view>
+            <view class="info-item" wx:if="{{ item.status === 1 }}">
+              <text class="info-label">接种日期：</text>
+              <text class="info-value success">{{ item.vaccinatedDateText }}</text>
+            </view>
+            <view class="info-item">
+              <text class="info-label">费用：</text>
+              <text class="info-value {{ item.vaccineType === 2 ? 'price' : '' }}">{{ item.priceText }}</text>
+            </view>
+          </view>
+          <!-- 待接种的显示预约提示 -->
+          <view class="vaccine-action" wx:if="{{ item.status === 0 }}">
+            <text class="action-text">点击预约接种</text>
+            <van-icon name="arrow" color="#1989fa" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,88 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 星空背景 -->
+  <view class="star-bg">
+    <view class="star star-1"></view><view class="star star-2"></view><view class="star star-3"></view>
+    <view class="star star-4"></view><view class="star star-5"></view><view class="star star-6"></view>
+    <view class="star star-7"></view><view class="star star-8"></view><view class="star star-9"></view>
+    <view class="star star-10"></view><view class="star star-11"></view><view class="star star-12"></view>
+    <view class="star star-13"></view><view class="star star-14"></view><view class="star star-15"></view>
+    <view class="star star-16"></view><view class="star star-17"></view><view class="star star-18"></view>
+    <view class="star star-19"></view><view class="star star-20"></view>
+  </view>
+  <view class="bottom-glow"></view>
+
+  <!-- Logo区域 -->
+  <view class="logo-section {{isRegister ? 'logo-small' : ''}}">
+    <image class="logo-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icmluZy1nIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzNmQxZGMiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjNWI4NmU1Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzNmQxZGMiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ieXgtZyIgeDE9IjAiIHkxPSIwIiB4Mj0iNTYiIHkyPSI1NiI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzZkMWRjIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM1Yjg2ZTUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjU2IiBzdHJva2U9InVybCgjcmluZy1nKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIgb3BhY2l0eT0iMC42Ii8+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU3LDIpIj48cmVjdCB4PSIxLjUiIHk9IjAiIHdpZHRoPSIzIiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjNWI4NmU1IiBvcGFjaXR5PSIwLjgiLz48cmVjdCB4PSIwIiB5PSIyLjUiIHdpZHRoPSI2IiBoZWlnaHQ9IjMiIHJ4PSIxIiBmaWxsPSIjNWI4NmU1IiBvcGFjaXR5PSIwLjgiLz48L2c+DQogIDxwYXRoIGQ9Ik0xMTYgNjBsLTUtM3Y0YzAgMi41IDIgNCA1IDUuNSAzLTEuNSA1LTMgNS01LjV2LTRsLTUgM3oiIGZpbGw9IiMzNmQxZGMiIG9wYWNpdHk9IjAuNyIvPg0KICA8cGF0aCBkPSJNNjAgMTE2Yy0uMy0uMy0yLjUtMi0yLjUtMy44YTEuNSAxLjUgMCAwIDEgMi41LS44IDEuNSAxLjUgMCAwIDEgMi41LjhjMCAxLjgtMi4yIDMuNS0yLjUgMy44eiIgZmlsbD0iIzViODZlNSIgb3BhY2l0eT0iMC43Ii8+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEsNTYpIj48cmVjdCB4PSIwIiB5PSIxIiB3aWR0aD0iNiIgaGVpZ2h0PSIyIiByeD0iMC44IiBmaWxsPSIjMzZkMWRjIiBvcGFjaXR5PSIwLjciLz48cmVjdCB4PSI2IiB5PSIwIiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiByeD0iMC41IiBmaWxsPSIjMzZkMWRjIiBvcGFjaXR5PSIwLjciLz48L2c+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyLDMyKSI+DQogICAgPGxpbmUgeDE9IjE2IiB5MT0iNiIgeDI9IjI4IiB5Mj0iMTgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgICA8bGluZSB4MT0iNDAiIHkxPSI2IiB4Mj0iMjgiIHkyPSIxOCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICAgIDxyZWN0IHg9IjI1IiB5PSIxOCIgd2lkdGg9IjYiIGhlaWdodD0iMjQiIHJ4PSIyLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjkiLz4NCiAgICA8bGluZSB4MT0iMjYuNSIgeTE9IjI0IiB4Mj0iMjkuNSIgeTI9IjI0IiBzdHJva2U9InVybCgjeXgtZykiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC43Ii8+DQogICAgPGxpbmUgeDE9IjI2LjUiIHkxPSIyOSIgeDI9IjI5LjUiIHkyPSIyOSIgc3Ryb2tlPSJ1cmwoI3l4LWcpIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNyIvPg0KICAgIDxsaW5lIHgxPSIyNi41IiB5MT0iMzQiIHgyPSIyOS41IiB5Mj0iMzQiIHN0cm9rZT0idXJsKCN5eC1nKSIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjciLz4NCiAgICA8cGF0aCBkPSJNMjYuNSA0MiBMMjggNTAgTDI5LjUgNDIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjg1Ii8+DQogICAgPHBhdGggZD0iTTggMTQgUTggMzYgMjggNDgiIHN0cm9rZT0idXJsKCN5eC1nKSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNiIvPg0KICAgIDxwYXRoIGQ9Ik00OCAxNCBRNDggMzYgMjggNDgiIHN0cm9rZT0idXJsKCN5eC1nKSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNiIvPg0KICAgIDxwYXRoIGQ9Ik04IDE0IEwyOCA2IEw0OCAxNCIgc3Ryb2tlPSJ1cmwoI3l4LWcpIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC42Ii8+DQogICAgPGxpbmUgeDE9IjE2IiB5MT0iMjIiIHgyPSIyNCIgeTI9IjM2IiBzdHJva2U9InVybCgjeXgtZykiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNCIvPg0KICAgIDxsaW5lIHgxPSI0MCIgeTE9IjIyIiB4Mj0iMzIiIHkyPSIzNiIgc3Ryb2tlPSJ1cmwoI3l4LWcpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjQiLz4NCiAgPC9nPg0KPC9zdmc+" mode="aspectFit" />
+    <view class="app-name">婴幼儿疫苗接种系统</view>
+    <view class="app-slogan" wx:if="{{!isRegister}}">Infant Vaccination Management System</view>
+  </view>
+
+  <!-- 卡片容器 -->
+  <view class="card-outer">
+    <view class="card-wrapper {{isRegister ? 'show-register' : ''}}">
+    <!-- 登录表单 -->
+    <view class="form-card login-card">
+      <view class="input-group">
+        <view class="input-item">
+          <van-icon name="phone-o" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="number" maxlength="11" placeholder="请输入手机号" placeholder-class="input-placeholder" value="{{phone}}" bindinput="onPhoneInput" />
+        </view>
+        <view class="input-divider"></view>
+        <view class="input-item">
+          <van-icon name="lock" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="text" password="{{true}}" placeholder="请输入密码" placeholder-class="input-placeholder" value="{{password}}" bindinput="onPasswordInput" />
+        </view>
+      </view>
+      <view class="submit-btn {{loading ? 'btn-disabled' : ''}}" bindtap="handleLogin">
+        <text wx:if="{{!loading}}">登 录</text>
+        <text wx:else>登录中...</text>
+      </view>
+      <view class="other-actions">
+        <text class="forgot-password">忘记密码？</text>
+        <text class="switch-link" bindtap="switchToRegister">立即注册</text>
+      </view>
+    </view>
+
+    <!-- 注册表单 -->
+    <view class="form-card register-card">
+      <view class="input-group">
+        <view class="input-item">
+          <van-icon name="phone-o" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="number" maxlength="11" placeholder="请输入手机号" placeholder-class="input-placeholder" value="{{regPhone}}" bindinput="onRegPhoneInput" />
+        </view>
+        <view class="input-divider"></view>
+        <view class="input-item">
+          <van-icon name="lock" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="text" password="{{true}}" placeholder="请输入密码（6位以上）" placeholder-class="input-placeholder" value="{{regPassword}}" bindinput="onRegPasswordInput" />
+        </view>
+        <view class="input-divider"></view>
+        <view class="input-item">
+          <van-icon name="lock" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="text" password="{{true}}" placeholder="请确认密码" placeholder-class="input-placeholder" value="{{regConfirmPassword}}" bindinput="onRegConfirmPasswordInput" />
+        </view>
+        <view class="input-divider"></view>
+        <view class="input-item">
+          <van-icon name="contact" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="text" placeholder="请输入真实姓名" placeholder-class="input-placeholder" value="{{regRealName}}" bindinput="onRegRealNameInput" />
+        </view>
+        <view class="input-divider"></view>
+        <view class="input-item">
+          <van-icon name="idcard" size="40rpx" color="#36d1dc" custom-class="input-icon" />
+          <input class="input-field" type="idcard" maxlength="18" placeholder="请输入身份证号" placeholder-class="input-placeholder" value="{{regIdCard}}" bindinput="onRegIdCardInput" />
+        </view>
+      </view>
+      <view class="submit-btn {{regLoading ? 'btn-disabled' : ''}}" bindtap="handleRegister">
+        <text wx:if="{{!regLoading}}">注 册</text>
+        <text wx:else>注册中...</text>
+      </view>
+      <view class="other-actions">
+        <text class="switch-link" bindtap="switchToLogin">已有账号？返回登录</text>
+      </view>
+    </view>
+    </view>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

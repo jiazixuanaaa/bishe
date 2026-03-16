@@ -1,0 +1,15 @@
+.container {
+  min-height: 100vh;
+  background: #f0f2f8;
+  padding: 20rpx;
+}
+
+.form {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.btn-group {
+  padding: 40rpx;
+}

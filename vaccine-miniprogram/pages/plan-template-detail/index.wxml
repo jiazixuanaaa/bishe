@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <block wx:if="{{ !loading && template }}">
+    <!-- 头部信息 -->
+    <view class="header" style="background: {{ template.color }};">
+      <view class="header-content">
+        <view class="header-icon">
+          <van-icon name="{{ template.icon }}" size="60rpx" color="#fff" />
+        </view>
+        <view class="header-info">
+          <text class="template-name">{{ template.templateName }}</text>
+          <text class="target-audience">{{ template.targetAudience }}</text>
+          <view class="recommend-stars">
+            <van-icon
+              wx:for="{{ 5 }}"
+              wx:key="*this"
+              wx:for-item="star"
+              name="{{ star < template.recommendLevel ? 'star' : 'star-o' }}"
+              size="28rpx"
+              color="#ffb800"
+            />
+            <text class="star-text">推荐指数</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 价格和针次信息 -->
+    <view class="info-cards">
+      <view class="info-card">
+        <van-icon name="medal-o" size="40rpx" color="#1989fa" />
+        <text class="info-label">总针次</text>
+        <text class="info-value">{{ template.shotsText }}</text>
+      </view>
+      <view class="info-card">
+        <van-icon name="balance-o" size="40rpx" color="#ff6b35" />
+        <text class="info-label">预计费用</text>
+        <text class="info-value price">{{ template.priceText }}</text>
+      </view>
+    </view>
+
+    <!-- 方案描述 -->
+    <view class="section">
+      <view class="section-title">
+        <van-icon name="info-o" size="32rpx" color="#1989fa" />
+        <text>方案特点</text>
+      </view>
+      <view class="description-box">
+        <text class="description-text">{{ template.description }}</text>
+      </view>
+    </view>
+
+    <!-- 疫苗策略列表 -->
+    <view class="section">
+      <view class="section-title">
+        <van-icon name="orders-o" size="32rpx" color="#1989fa" />
+        <text>接种策略</text>
+      </view>
+      <view class="strategy-list">
+        <view
+          class="strategy-item"
+          wx:for="{{ template.items }}"
+          wx:key="id"
+        >
+          <view class="strategy-header">
+            <text class="category">{{ item.category }}</text>
+            <van-tag
+              type="{{ item.isRequired ? 'primary' : 'default' }}"
+              size="medium"
+            >
+              {{ item.isRequired ? '必需' : '可选' }}
+            </van-tag>
+          </view>
+          <text class="strategy-text">{{ item.strategy }}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部提示 -->
+    <view class="footer-tip">
+      <van-icon name="warning-o" size="28rpx" color="#ff976a" />
+      <text class="tip-text">以上方案仅供参考，具体接种请咨询专业医生，根据宝宝实际情况制定个性化方案。</text>
+    </view>
+
+    <!-- 底部按钮 -->
+    <view class="bottom-bar">
+      <van-button
+        type="primary"
+        round
+        block
+        bind:tap="goToPurchase"
+      >
+        立即选择此方案
+      </van-button>
+    </view>
+  </block>
+</view>

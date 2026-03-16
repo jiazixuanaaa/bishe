@@ -1,0 +1,75 @@
+<view class="container">
+  <!-- 分类标签 -->
+  <scroll-view class="category-scroll" scroll-x>
+    <view class="category-list">
+      <view
+        class="category-item {{ currentCategory === 0 ? 'active' : '' }}"
+        bindtap="switchCategory"
+        data-category="0">
+        全部
+      </view>
+      <view
+        class="category-item {{ currentCategory === 1 ? 'active' : '' }}"
+        bindtap="switchCategory"
+        data-category="1">
+        疫苗科普
+      </view>
+      <view
+        class="category-item {{ currentCategory === 2 ? 'active' : '' }}"
+        bindtap="switchCategory"
+        data-category="2">
+        接种须知
+      </view>
+      <view
+        class="category-item {{ currentCategory === 3 ? 'active' : '' }}"
+        bindtap="switchCategory"
+        data-category="3">
+        常见问题
+      </view>
+      <view
+        class="category-item {{ currentCategory === 4 ? 'active' : '' }}"
+        bindtap="switchCategory"
+        data-category="4">
+        不良反应
+      </view>
+      <view
+        class="category-item {{ currentCategory === 5 ? 'active' : '' }}"
+        bindtap="switchCategory"
+        data-category="5">
+        育儿知识
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 文章列表 -->
+  <view class="article-list" wx:if="{{ !loading && articles.length > 0 }}">
+    <view
+      class="article-item"
+      wx:for="{{ articles }}"
+      wx:key="id"
+      bindtap="goToDetail"
+      data-id="{{ item.id }}">
+      <view class="article-content">
+        <view class="article-title">{{ item.title }}</view>
+        <view class="article-summary">{{ item.summary }}</view>
+        <view class="article-meta">
+          <text class="category-tag">{{ item.categoryText }}</text>
+          <text class="view-count">{{ item.viewCount }}次阅读</text>
+        </view>
+      </view>
+      <view class="article-cover" wx:if="{{ item.coverImage }}">
+        <image src="{{ item.coverImage }}" mode="aspectFill"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{ !loading && articles.length === 0 }}">
+    <van-empty description="暂无相关文章" />
+  </view>
+</view>

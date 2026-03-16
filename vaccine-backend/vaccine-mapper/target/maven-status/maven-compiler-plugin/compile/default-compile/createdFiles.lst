@@ -1,0 +1,3 @@
+com\vaccine\mapper\VaccineBatchMapper.class
+com\vaccine\mapper\PlanTemplateMapper.class
+com\vaccine\mapper\PlanTemplateItemMapper.class

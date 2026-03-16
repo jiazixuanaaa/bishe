@@ -1,0 +1,133 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">接种记录</text>
+    <text class="page-subtitle">宝宝的疫苗接种历史</text>
+  </view>
+
+  <!-- 当前儿童信息 -->
+  <view class="child-selector" wx:if="{{ currentChild }}" bind:tap="switchChild">
+    <view class="child-info">
+      <view class="child-avatar {{ currentChild.gender === 1 ? 'boy' : 'girl' }}">
+        <van-icon name="friends-o" size="40rpx" color="#fff" />
+      </view>
+      <view class="child-details">
+        <text class="child-name">{{ currentChild.childName }}</text>
+        <text class="child-meta">{{ currentChild.ageText }}</text>
+      </view>
+    </view>
+    <view class="switch-btn">
+      <text class="switch-text">切换</text>
+      <van-icon name="arrow" size="24rpx" color="#999" />
+    </view>
+  </view>
+
+  <!-- 方案分组记录 -->
+  <view class="plan-groups" wx:if="{{ !loading && planGroups.length > 0 }}">
+    <view class="plan-group" wx:for="{{ planGroups }}" wx:key="planId" wx:for-item="plan" wx:for-index="planIndex">
+      <!-- 方案标题卡片 -->
+      <view class="plan-header-card" bindtap="togglePlanExpand" data-index="{{ planIndex }}">
+        <view class="plan-header-content">
+          <view class="plan-icon">
+            <van-icon name="bookmark-o" size="36rpx" color="#667eea" />
+          </view>
+          <view class="plan-info">
+            <text class="plan-name">{{ plan.planName }}</text>
+            <text class="plan-progress">已接种 {{ plan.completedCount }}/{{ plan.totalCount }}</text>
+          </view>
+          <view class="plan-badge">
+            <text class="badge-text">方案内</text>
+          </view>
+        </view>
+        <van-icon name="{{ plan.expanded ? 'arrow-up' : 'arrow-down' }}" size="32rpx" color="#999" class="expand-icon" />
+      </view>
+
+      <!-- 方案内的接种记录 -->
+      <view class="records-list" wx:if="{{ plan.expanded && plan.records.length > 0 }}">
+        <view class="record-item" wx:for="{{ plan.records }}" wx:key="id" wx:for-item="record">
+          <view class="record-icon">
+            <van-icon name="passed" size="32rpx" color="#07c160" />
+          </view>
+          <view class="record-content">
+            <view class="record-header">
+              <text class="vaccine-name">{{ record.vaccineName }}</text>
+              <text class="dose-badge">{{ record.doseText }}</text>
+            </view>
+            <view class="record-details">
+              <view class="detail-row">
+                <van-icon name="calendar-o" size="24rpx" color="#07c160" />
+                <text class="detail-text">{{ record.vaccinationDate }}</text>
+              </view>
+              <view class="detail-row" wx:if="{{ record.clinicName }}">
+                <van-icon name="location-o" size="24rpx" color="#1989fa" />
+                <text class="detail-text">{{ record.clinicName }}</text>
+              </view>
+              <view class="detail-row" wx:if="{{ record.priceText }}">
+                <van-icon name="gold-coin-o" size="24rpx" color="#ffa940" />
+                <text class="detail-text">{{ record.priceText }}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 无记录提示 -->
+      <view class="empty-hint" wx:if="{{ plan.expanded && plan.records.length === 0 }}">
+        <text class="empty-text">该方案暂无接种记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 方案外接种记录 -->
+  <view class="outside-section" wx:if="{{ !loading && outsideRecords.length > 0 }}">
+    <view class="section-header">
+      <view class="header-left">
+        <van-icon name="info-o" size="32rpx" color="#ff976a" />
+        <text class="section-title">方案外接种记录</text>
+      </view>
+      <view class="tip-badge">
+        <text class="tip-text">不计入方案完成度</text>
+      </view>
+    </view>
+
+    <view class="records-list">
+      <view class="record-item outside" wx:for="{{ outsideRecords }}" wx:key="id">
+        <view class="record-icon">
+          <van-icon name="passed" size="32rpx" color="#ff976a" />
+        </view>
+        <view class="record-content">
+          <view class="record-header">
+            <text class="vaccine-name">{{ item.vaccineName }}</text>
+            <text class="dose-badge outside">{{ item.doseText }}</text>
+          </view>
+          <view class="record-details">
+            <view class="detail-row">
+              <van-icon name="calendar-o" size="24rpx" color="#07c160" />
+              <text class="detail-text">{{ item.vaccinationDate }}</text>
+            </view>
+            <view class="detail-row" wx:if="{{ item.clinicName }}">
+              <van-icon name="location-o" size="24rpx" color="#1989fa" />
+              <text class="detail-text">{{ item.clinicName }}</text>
+            </view>
+            <view class="detail-row" wx:if="{{ item.priceText }}">
+              <van-icon name="gold-coin-o" size="24rpx" color="#ffa940" />
+              <text class="detail-text">{{ item.priceText }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 完全空状态 -->
+  <view class="empty-state" wx:if="{{ !loading && planGroups.length === 0 && outsideRecords.length === 0 }}">
+    <van-empty description="暂无接种记录" />
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

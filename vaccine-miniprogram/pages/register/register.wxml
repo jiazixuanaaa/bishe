@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="header">
+    <text class="title">家长注册</text>
+    <text class="subtitle">婴幼儿疫苗接种管理系统</text>
+  </view>
+
+  <view class="form">
+    <van-cell-group>
+      <van-field
+        value="{{ phone }}"
+        placeholder="请输入手机号"
+        border="{{ false }}"
+        bind:change="onPhoneChange"
+        type="number"
+        maxlength="11"
+        required
+      >
+        <van-icon slot="left-icon" name="phone-o" />
+      </van-field>
+
+      <van-field
+        value="{{ password }}"
+        placeholder="请输入密码（6位以上）"
+        type="password"
+        border="{{ false }}"
+        bind:change="onPasswordChange"
+        required
+      >
+        <van-icon slot="left-icon" name="lock" />
+      </van-field>
+
+      <van-field
+        value="{{ confirmPassword }}"
+        placeholder="请确认密码"
+        type="password"
+        border="{{ false }}"
+        bind:change="onConfirmPasswordChange"
+        required
+      >
+        <van-icon slot="left-icon" name="lock" />
+      </van-field>
+
+      <van-field
+        value="{{ realName }}"
+        placeholder="请输入真实姓名"
+        border="{{ false }}"
+        bind:change="onRealNameChange"
+        required
+      >
+        <van-icon slot="left-icon" name="contact" />
+      </van-field>
+
+      <van-field
+        value="{{ idCard }}"
+        placeholder="请输入身份证号"
+        border="{{ false }}"
+        bind:change="onIdCardChange"
+        maxlength="18"
+        required
+      >
+        <van-icon slot="left-icon" name="idcard" />
+      </van-field>
+    </van-cell-group>
+
+    <view class="btn-group">
+      <van-button
+        type="primary"
+        round
+        block
+        loading="{{ loading }}"
+        bind:click="handleRegister"
+      >
+        注册
+      </van-button>
+    </view>
+
+    <view class="footer">
+      <text>已有账号？</text>
+      <text class="link" bind:tap="goToLogin">立即登录</text>
+    </view>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>

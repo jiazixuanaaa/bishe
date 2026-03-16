@@ -1,0 +1,192 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">接种登记</text>
+    <text class="page-subtitle">一键完成收费和接种登记</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{ loading }}">
+    <van-loading size="48rpx" vertical>加载中...</van-loading>
+  </view>
+
+  <view wx:if="{{ !loading && appointment }}">
+    <!-- 儿童信息卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <van-icon name="user-o" size="32rpx" color="#667eea" />
+        <text class="card-title">儿童信息</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">姓名</text>
+        <text class="info-value">{{ appointment.childName }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">性别</text>
+        <text class="info-value">{{ appointment.childGender === 1 ? '男' : '女' }}</text>
+      </view>
+    </view>
+
+    <!-- 疫苗信息卡片 -->
+    <view class="info-card">
+      <view class="card-header">
+        <van-icon name="records-o" size="32rpx" color="#07c160" />
+        <text class="card-title">疫苗信息</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">疫苗名称</text>
+        <text class="info-value">{{ appointment.vaccineName }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">接种剂次</text>
+        <text class="info-value">第{{ appointment.doseNumber }}剂</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">预约时间</text>
+        <text class="info-value">{{ appointment.appointmentDate }} {{ appointment.timeSlot }}</text>
+      </view>
+    </view>
+
+    <!-- 收费信息卡片 -->
+    <view class="payment-card">
+      <view class="card-header">
+        <van-icon name="gold-coin-o" size="32rpx" color="#ff976a" />
+        <text class="card-title">收费信息</text>
+        <view class="tip-badge">
+          <text class="tip-text">线下收费</text>
+        </view>
+      </view>
+
+      <view class="payment-section">
+        <view class="reference-price">
+          <text class="price-label">参考价格</text>
+          <text class="price-value">¥{{ referencePrice }}</text>
+        </view>
+
+        <view class="payment-input-wrapper">
+          <text class="input-label">实际收费金额 *</text>
+          <view class="input-row">
+            <text class="currency-symbol">¥</text>
+            <input
+              class="payment-input"
+              type="digit"
+              placeholder="请输入实际收费金额"
+              value="{{ paymentAmount }}"
+              bindinput="onPaymentAmountInput"
+            />
+            <van-button
+              size="small"
+              type="primary"
+              plain
+              round
+              bindtap="useReferencePrice"
+            >
+              使用参考价
+            </van-button>
+          </view>
+        </view>
+
+        <view class="payment-tip">
+          <van-icon name="info-o" size="24rpx" color="#ff976a" />
+          <text class="tip-text">请确认已完成现场收费，此处仅登记收费金额用于系统记录</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 接种信息表单 -->
+    <view class="form-card">
+      <view class="card-header">
+        <van-icon name="edit" size="32rpx" color="#1989fa" />
+        <text class="card-title">接种信息</text>
+      </view>
+
+      <!-- 疫苗批号 -->
+      <view class="form-item">
+        <text class="form-label">疫苗批号 *</text>
+        <input
+          class="form-input"
+          placeholder="请输入疫苗批号"
+          value="{{ batchNumber }}"
+          bindinput="onBatchNumberInput"
+        />
+      </view>
+
+      <!-- 接种部位 -->
+      <view class="form-item">
+        <text class="form-label">接种部位</text>
+        <picker
+          mode="selector"
+          range="{{ injectionSites }}"
+          value="{{ injectionSites.indexOf(injectionSite) }}"
+          bindchange="onInjectionSiteChange"
+        >
+          <view class="picker-value">
+            {{ injectionSite }}
+            <van-icon name="arrow-down" size="24rpx" color="#999" />
+          </view>
+        </picker>
+      </view>
+
+      <!-- 不良反应 -->
+      <view class="form-item">
+        <text class="form-label">不良反应</text>
+        <picker
+          mode="selector"
+          range="{{ reactions }}"
+          value="{{ reactions.indexOf(reaction) }}"
+          bindchange="onReactionChange"
+        >
+          <view class="picker-value">
+            {{ reaction }}
+            <van-icon name="arrow-down" size="24rpx" color="#999" />
+          </view>
+        </picker>
+      </view>
+
+      <!-- 下一针日期 -->
+      <view class="form-item" wx:if="{{ appointment.doseNumber < appointment.totalDoses }}">
+        <text class="form-label">下一针提醒日期</text>
+        <picker
+          mode="date"
+          value="{{ nextDoseDate }}"
+          bindchange="onNextDoseDateChange"
+        >
+          <view class="picker-value">
+            {{ nextDoseDate || '请选择日期' }}
+            <van-icon name="arrow-down" size="24rpx" color="#999" />
+          </view>
+        </picker>
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-item">
+        <text class="form-label">备注</text>
+        <textarea
+          class="form-textarea"
+          placeholder="请输入备注信息（选填）"
+          value="{{ remark }}"
+          bindinput="onRemarkInput"
+          maxlength="200"
+        />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <van-button
+        type="primary"
+        round
+        block
+        size="large"
+        bindtap="submitRecord"
+      >
+        确认提交
+      </van-button>
+      <view class="submit-tip">
+        <text>提交后将同时完成收费登记和接种登记</text>
+      </view>
+    </view>
+  </view>
+
+  <van-toast id="van-toast" />
+</view>
